@@ -1,0 +1,3090 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Luz Interior — Saúde Mental & Acolhimento</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--g1:#0d1f1a;--g2:#102820;--g3:#0a1f2e;
+--sage:#6baa7e;--sage2:#4e8a62;--sage3:#2d5c3f;
+--gold:#c9a96e;--gold2:#a07c45;
+--rose:#c47a8a;--sky:#7ab3c9;--lav:#9b8fc0;
+--cream:#f5f0e8;--warm:#fff9f3;
+--text1:#f0ede8;--text2:#bab5aa;--text3:#7a7570;
+--r:16px;--rs:10px;--rl:24px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--g1);
+  color:var(--text1);
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* ══ CANVAS PARTICLES ══ */
+#particleCanvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;opacity:0.6;
+}
+
+/* ══ NAV ══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:.9rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(13,31,26,.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(107,170,126,.15);
+  transition:all .3s;
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:600;
+  color:var(--sage);display:flex;align-items:center;gap:.5rem;
+  cursor:pointer;letter-spacing:.03em;
+}
+.logo-leaf{font-size:1.3rem;animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.nav-menu{display:flex;gap:1.25rem;list-style:none;align-items:center}
+.nav-menu a{
+  font-size:.82rem;color:var(--text2);text-decoration:none;
+  letter-spacing:.05em;text-transform:uppercase;
+  transition:color .2s;font-weight:500;
+}
+.nav-menu a:hover{color:var(--sage)}
+.sos-btn{
+  background:linear-gradient(135deg,#b33,#8b1c1c);
+  color:#fff;border:none;border-radius:20px;
+  padding:.45rem 1.1rem;font-size:.8rem;
+  cursor:pointer;font-family:'Nunito',sans-serif;
+  font-weight:600;letter-spacing:.04em;
+  transition:all .2s;box-shadow:0 2px 12px rgba(180,50,50,.4);
+}
+.sos-btn:hover{transform:scale(1.05);box-shadow:0 4px 20px rgba(180,50,50,.6)}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  cursor:pointer;padding:4px;
+}
+.hamburger span{
+  display:block;width:22px;height:2px;
+  background:var(--text2);border-radius:2px;transition:.3s;
+}
+
+/* ══ HERO ══ */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:7rem 1.5rem 4rem;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 50%,rgba(107,170,126,.12) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 30%,rgba(122,179,201,.1) 0%,transparent 50%),
+    radial-gradient(ellipse 50% 50% at 50% 80%,rgba(155,143,192,.08) 0%,transparent 50%),
+    linear-gradient(180deg,var(--g1) 0%,var(--g2) 50%,var(--g3) 100%);
+}
+.hero-badge{
+  display:inline-block;
+  background:rgba(107,170,126,.15);
+  border:1px solid rgba(107,170,126,.3);
+  color:var(--sage);font-size:.78rem;
+  padding:.35rem 1rem;border-radius:20px;
+  letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:1.75rem;position:relative;
+  animation:fadeUp .8s ease both;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,8vw,6.5rem);
+  font-weight:300;line-height:1.1;
+  margin-bottom:1.5rem;position:relative;
+  animation:fadeUp .9s .1s ease both;
+}
+.hero h1 em{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--sage),var(--sky));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:clamp(1rem,2.5vw,1.2rem);
+  color:var(--text2);max-width:580px;
+  line-height:1.9;margin-bottom:2.5rem;
+  position:relative;
+  animation:fadeUp 1s .2s ease both;
+}
+.hero-btns{
+  display:flex;gap:1rem;justify-content:center;
+  flex-wrap:wrap;position:relative;
+  animation:fadeUp 1s .3s ease both;
+}
+.btn-glow{
+  background:linear-gradient(135deg,var(--sage2),var(--sage3));
+  color:#fff;border:none;border-radius:30px;
+  padding:.85rem 2.2rem;font-size:.95rem;
+  cursor:pointer;font-family:'Nunito',sans-serif;
+  font-weight:600;transition:all .25s;
+  box-shadow:0 4px 20px rgba(107,170,126,.35);
+  letter-spacing:.03em;
+}
+.btn-glow:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(107,170,126,.5)}
+.btn-ghost{
+  background:transparent;
+  color:var(--text2);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:30px;padding:.85rem 2.2rem;
+  font-size:.95rem;cursor:pointer;
+  font-family:'Nunito',sans-serif;font-weight:500;
+  transition:all .25s;
+}
+.btn-ghost:hover{border-color:var(--sage);color:var(--sage);transform:translateY(-3px)}
+.hero-scroll{
+  position:absolute;bottom:2rem;
+  display:flex;flex-direction:column;
+  align-items:center;gap:.4rem;
+  color:var(--text3);font-size:.75rem;
+  animation:bounce 2s infinite;
+  letter-spacing:.1em;text-transform:uppercase;
+}
+.hero-scroll::after{
+  content:'';display:block;
+  width:1px;height:40px;
+  background:linear-gradient(var(--sage),transparent);
+  margin-top:.3rem;
+}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ SECTION BASE ══ */
+section{padding:5rem 1.5rem;position:relative;z-index:1}
+.sec-inner{max-width:1100px;margin:0 auto}
+.sec-label{
+  font-size:.75rem;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--sage);
+  margin-bottom:.75rem;display:block;text-align:center;
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,5vw,3.2rem);
+  font-weight:300;text-align:center;
+  margin-bottom:.75rem;line-height:1.2;
+}
+.sec-title em{font-style:italic;color:var(--sage)}
+.sec-desc{
+  text-align:center;color:var(--text2);
+  max-width:600px;margin:0 auto 3.5rem;
+  font-size:.98rem;line-height:1.9;
+}
+.divider-line{
+  width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--sage),transparent);
+  margin:1.25rem auto;
+}
+
+/* ══ LIVE MESSAGE TICKER ══ */
+.ticker-wrap{
+  background:rgba(107,170,126,.08);
+  border-top:1px solid rgba(107,170,126,.15);
+  border-bottom:1px solid rgba(107,170,126,.15);
+  padding:.6rem 0;overflow:hidden;
+  position:relative;z-index:1;
+}
+.ticker-track{
+  display:flex;gap:4rem;
+  animation:tickerScroll 40s linear infinite;
+  white-space:nowrap;
+}
+.ticker-track:hover{animation-play-state:paused}
+.ticker-item{
+  font-size:.82rem;color:var(--text2);
+  letter-spacing:.04em;flex-shrink:0;
+}
+.ticker-item span{color:var(--sage);margin-right:.4rem}
+@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══ DAILY MESSAGE ══ */
+.daily-section{
+  background:linear-gradient(160deg,var(--g2) 0%,#0e2535 100%);
+}
+.daily-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(107,170,126,.2);
+  border-radius:var(--rl);
+  padding:3rem;max-width:820px;margin:0 auto;
+  text-align:center;position:relative;overflow:hidden;
+}
+.daily-card::before{
+  content:'';position:absolute;
+  top:-60px;right:-60px;
+  width:200px;height:200px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(107,170,126,.12) 0%,transparent 70%);
+}
+.daily-time{
+  font-size:.78rem;color:var(--gold);
+  letter-spacing:.12em;text-transform:uppercase;
+  margin-bottom:1.25rem;display:block;
+}
+.daily-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.4rem,3.5vw,2rem);
+  font-style:italic;font-weight:300;
+  line-height:1.6;color:var(--text1);
+  margin-bottom:1.25rem;
+  min-height:3.5rem;
+  transition:opacity .5s;
+}
+.daily-author{
+  font-size:.85rem;color:var(--text3);
+  letter-spacing:.06em;margin-bottom:2rem;
+}
+.daily-category{
+  display:inline-block;
+  background:rgba(107,170,126,.15);
+  border:1px solid rgba(107,170,126,.25);
+  color:var(--sage);
+  font-size:.75rem;padding:.3rem .9rem;
+  border-radius:20px;letter-spacing:.06em;
+  margin-bottom:1.75rem;
+}
+.daily-actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.action-btn{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  color:var(--text2);border-radius:20px;
+  padding:.5rem 1.2rem;font-size:.82rem;
+  cursor:pointer;font-family:'Nunito',sans-serif;
+  transition:all .2s;
+}
+.action-btn:hover{background:rgba(107,170,126,.15);border-color:var(--sage);color:var(--sage)}
+.action-btn.liked{color:var(--rose);border-color:var(--rose)}
+
+/* ══ VERSES ══ */
+.verses-section{background:var(--g1)}
+.verses-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1.5rem;
+}
+.verse-card{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--rl);
+  padding:2rem;
+  transition:all .3s;
+  position:relative;overflow:hidden;
+  cursor:default;
+}
+.verse-card::after{
+  content:'';position:absolute;
+  inset:0;border-radius:var(--rl);
+  background:linear-gradient(135deg,rgba(107,170,126,.06) 0%,transparent 60%);
+  opacity:0;transition:opacity .3s;
+}
+.verse-card:hover{transform:translateY(-6px);border-color:rgba(107,170,126,.25)}
+.verse-card:hover::after{opacity:1}
+.verse-icon{
+  font-size:1.8rem;margin-bottom:1rem;
+  display:block;
+}
+.verse-tag{
+  font-size:.72rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--sage);
+  margin-bottom:.75rem;display:block;font-weight:600;
+}
+.verse-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-style:italic;
+  color:var(--text2);line-height:1.8;
+}
+.verse-card.accent-gold .verse-tag{color:var(--gold)}
+.verse-card.accent-rose .verse-tag{color:var(--rose)}
+.verse-card.accent-sky .verse-tag{color:var(--sky)}
+.verse-card.accent-lav .verse-tag{color:var(--lav)}
+
+/* ══ BREATHING ══ */
+.breath-section{
+  background:linear-gradient(180deg,var(--g3) 0%,#0a1820 100%);
+  text-align:center;
+}
+.breath-scene{
+  position:relative;
+  width:280px;height:280px;
+  margin:3rem auto 2rem;
+}
+.breath-ring{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(122,179,201,.2);
+  animation:ringPulse 4s ease-in-out infinite;
+}
+.breath-ring:nth-child(1){inset:0;animation-delay:0s}
+.breath-ring:nth-child(2){inset:20px;animation-delay:.3s}
+.breath-ring:nth-child(3){inset:40px;animation-delay:.6s}
+@keyframes ringPulse{
+  0%,100%{transform:scale(1);opacity:.2}
+  50%{transform:scale(1.05);opacity:.5}
+}
+.breath-core{
+  position:absolute;inset:60px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(122,179,201,.3) 0%,rgba(122,179,201,.1) 60%,transparent 100%);
+  border:2px solid var(--sky);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  cursor:pointer;
+  transition:all .5s cubic-bezier(.4,0,.2,1);
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;color:var(--sky);
+  font-style:italic;
+  user-select:none;
+}
+.breath-core.go-inhale{
+  animation:breathInhale 4s ease-in forwards;
+}
+.breath-core.go-hold{
+  transform:scale(1.45);
+  background:radial-gradient(circle,rgba(122,179,201,.5) 0%,rgba(122,179,201,.2) 60%,transparent 100%);
+}
+.breath-core.go-exhale{
+  animation:breathExhale 6s ease-out forwards;
+}
+@keyframes breathInhale{
+  from{transform:scale(1);filter:brightness(1)}
+  to{transform:scale(1.45);filter:brightness(1.3)}
+}
+@keyframes breathExhale{
+  from{transform:scale(1.45);filter:brightness(1.3)}
+  to{transform:scale(1);filter:brightness(1)}
+}
+.breath-label{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-style:italic;
+  color:var(--sky);margin-bottom:1rem;
+  min-height:2rem;
+}
+.breath-count{
+  font-size:.85rem;color:var(--text3);
+  margin-bottom:1.5rem;letter-spacing:.06em;
+}
+.breath-tabs{
+  display:flex;gap:.5rem;justify-content:center;
+  margin-bottom:1.5rem;flex-wrap:wrap;
+}
+.breath-tab{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  color:var(--text3);border-radius:20px;
+  padding:.4rem 1rem;font-size:.8rem;
+  cursor:pointer;font-family:'Nunito',sans-serif;
+  transition:all .2s;
+}
+.breath-tab.active{background:rgba(122,179,201,.15);border-color:var(--sky);color:var(--sky)}
+
+/* ══ MOOD ══ */
+.mood-section{background:var(--g1)}
+.mood-wheel{
+  display:flex;gap:1rem;
+  justify-content:center;flex-wrap:wrap;
+  margin-bottom:2rem;
+}
+.mood-item{
+  display:flex;flex-direction:column;
+  align-items:center;gap:.4rem;
+  background:rgba(255,255,255,.04);
+  border:1.5px solid transparent;
+  border-radius:var(--r);
+  padding:1.1rem .9rem;
+  cursor:pointer;transition:all .25s;
+  min-width:80px;
+}
+.mood-item:hover{background:rgba(255,255,255,.07);transform:translateY(-3px)}
+.mood-item.active{border-color:var(--sage);background:rgba(107,170,126,.12)}
+.mood-emoji{font-size:1.9rem;line-height:1}
+.mood-name{font-size:.75rem;color:var(--text3);letter-spacing:.03em}
+.mood-result{
+  max-width:680px;margin:0 auto;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(107,170,126,.2);
+  border-radius:var(--rl);padding:2rem;
+  display:none;
+  animation:fadeUp .4s ease both;
+}
+.mood-result.show{display:block}
+.mood-result-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-style:italic;
+  color:var(--sage);margin-bottom:.75rem;
+}
+.mood-result p{color:var(--text2);line-height:1.9;font-size:.95rem}
+.mood-tip{
+  margin-top:1.25rem;
+  background:rgba(107,170,126,.08);
+  border-left:3px solid var(--sage);
+  border-radius:0 8px 8px 0;
+  padding:.9rem 1.1rem;
+  font-size:.88rem;color:var(--text2);
+}
+.mood-tip strong{color:var(--sage);font-weight:600}
+
+/* ══ AUTO MESSAGES SECTION ══ */
+.auto-section{
+  background:linear-gradient(160deg,#0e2535 0%,var(--g2) 100%);
+}
+.auto-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.25rem;
+}
+.auto-card{
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--rl);
+  padding:1.75rem;
+  position:relative;overflow:hidden;
+  transition:all .3s;
+}
+.auto-card:hover{transform:translateY(-4px);border-color:rgba(107,170,126,.2)}
+.auto-card-accent{
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--sage),var(--sky));
+}
+.auto-card.gold .auto-card-accent{background:linear-gradient(90deg,var(--gold),var(--rose))}
+.auto-card.rose .auto-card-accent{background:linear-gradient(90deg,var(--rose),var(--lav))}
+.auto-card.sky .auto-card-accent{background:linear-gradient(90deg,var(--sky),var(--lav))}
+.auto-card.lav .auto-card-accent{background:linear-gradient(90deg,var(--lav),var(--sage))}
+.auto-icon{font-size:1.6rem;margin-bottom:.85rem;display:block}
+.auto-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;color:var(--text1);
+  margin-bottom:.5rem;
+}
+.auto-msg{
+  font-size:.9rem;color:var(--text2);
+  line-height:1.8;font-style:italic;
+  min-height:3.5rem;
+}
+.auto-refresh{
+  margin-top:1rem;
+  background:transparent;border:none;
+  color:var(--text3);font-size:.78rem;
+  cursor:pointer;font-family:'Nunito',sans-serif;
+  transition:color .2s;letter-spacing:.04em;
+  padding:0;
+}
+.auto-refresh:hover{color:var(--sage)}
+
+/* ══ ANXIETY TOOLS ══ */
+.tools-section{background:var(--g1)}
+.tools-tabs{
+  display:flex;gap:.5rem;justify-content:center;
+  flex-wrap:wrap;margin-bottom:2.5rem;
+}
+.tool-tab{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  color:var(--text3);border-radius:20px;
+  padding:.5rem 1.25rem;font-size:.82rem;
+  cursor:pointer;font-family:'Nunito',sans-serif;
+  transition:all .2s;font-weight:500;
+}
+.tool-tab.active{background:rgba(107,170,126,.15);border-color:var(--sage);color:var(--sage)}
+.tool-panel{display:none}
+.tool-panel.active{display:block;animation:fadeUp .35s ease}
+.grounding-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.25rem;max-width:900px;margin:0 auto;
+}
+.grounding-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r);padding:1.75rem;
+  text-align:center;
+}
+.grounding-number{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.5rem;font-weight:300;
+  color:var(--sage);line-height:1;margin-bottom:.5rem;
+}
+.grounding-title{font-weight:600;margin-bottom:.5rem;color:var(--text1)}
+.grounding-desc{font-size:.88rem;color:var(--text2);line-height:1.75}
+.timer-box{
+  max-width:500px;margin:0 auto;text-align:center;
+}
+.timer-circle{
+  width:200px;height:200px;
+  border-radius:50%;
+  border:3px solid rgba(107,170,126,.3);
+  margin:0 auto 1.5rem;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;color:var(--sage);
+}
+.timer-svg{
+  position:absolute;inset:-3px;
+  transform:rotate(-90deg);
+}
+.timer-circle-path{
+  fill:none;stroke:var(--sage);stroke-width:3;
+  stroke-dasharray:628;stroke-dashoffset:628;
+  stroke-linecap:round;
+  transition:stroke-dashoffset 1s linear;
+}
+.thought-journal{
+  max-width:700px;margin:0 auto;
+}
+.thought-row{
+  display:grid;grid-template-columns:1fr auto 1fr;
+  gap:1rem;align-items:start;margin-bottom:1.5rem;
+}
+.thought-arrow{
+  color:var(--sage);font-size:1.5rem;
+  padding-top:2.2rem;text-align:center;
+}
+.thought-label{
+  font-size:.78rem;color:var(--text3);
+  letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:.5rem;font-weight:600;
+}
+.thought-input{
+  width:100%;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--rs);padding:.85rem 1rem;
+  color:var(--text1);font-family:'Nunito',sans-serif;
+  font-size:.9rem;resize:none;outline:none;
+  transition:border-color .2s;line-height:1.6;
+  min-height:100px;
+}
+.thought-input:focus{border-color:var(--sage)}
+.thought-input::placeholder{color:var(--text3)}
+
+/* ══ DIARY ══ */
+.diary-section{
+  background:linear-gradient(160deg,#0a1f2e 0%,var(--g2) 100%);
+}
+.diary-wrapper{
+  max-width:780px;margin:0 auto;
+}
+.diary-prompts-scroll{
+  display:flex;gap:.75rem;
+  overflow-x:auto;padding-bottom:.5rem;
+  margin-bottom:1.5rem;
+  scrollbar-width:none;
+}
+.diary-prompts-scroll::-webkit-scrollbar{display:none}
+.prompt-chip{
+  flex-shrink:0;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  color:var(--text2);border-radius:20px;
+  padding:.4rem 1rem;font-size:.8rem;
+  cursor:pointer;font-family:'Nunito',sans-serif;
+  transition:all .2s;white-space:nowrap;
+}
+.prompt-chip:hover,.prompt-chip.sel{
+  background:rgba(107,170,126,.12);
+  border-color:var(--sage);color:var(--sage);
+}
+.diary-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--rl);overflow:hidden;
+}
+.diary-header{
+  padding:1.5rem 2rem 1rem;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.diary-prompt-display{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-style:italic;
+  color:var(--text2);flex:1;
+}
+.diary-body{padding:1.5rem 2rem}
+.diary-area{
+  width:100%;background:transparent;
+  border:none;outline:none;
+  color:var(--text1);
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;line-height:2;
+  resize:none;min-height:180px;
+}
+.diary-area::placeholder{color:var(--text3);font-style:italic}
+.diary-footer{
+  padding:1rem 2rem 1.5rem;
+  display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:.75rem;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.diary-meta{font-size:.8rem;color:var(--text3)}
+.diary-save-btn{
+  background:linear-gradient(135deg,var(--sage2),var(--sage3));
+  color:#fff;border:none;border-radius:20px;
+  padding:.5rem 1.4rem;font-size:.85rem;
+  cursor:pointer;font-family:'Nunito',sans-serif;font-weight:600;
+  transition:all .2s;
+}
+.diary-save-btn:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(107,170,126,.3)}
+.diary-saved-msg{
+  text-align:center;padding:1rem;
+  color:var(--sage);font-style:italic;font-size:.9rem;
+  display:none;
+}
+.diary-saved-msg.show{display:block;animation:fadeUp .3s ease}
+
+/* ══ CARE TIPS ══ */
+.care-section{
+  background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%);
+}
+.care-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.25rem;
+}
+.care-card{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--rl);padding:2rem 1.5rem;
+  text-align:center;transition:all .3s;
+}
+.care-card:hover{background:rgba(107,170,126,.07);border-color:rgba(107,170,126,.2);transform:translateY(-4px)}
+.care-emoji{font-size:2.2rem;margin-bottom:1rem;display:block}
+.care-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;margin-bottom:.5rem;color:var(--text1);
+}
+.care-desc{font-size:.85rem;color:var(--text2);line-height:1.75}
+
+/* ══ HOPE WALL ══ */
+.hope-section{background:var(--g3)}
+.hope-wall{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:1rem;margin-bottom:2rem;
+}
+.hope-note{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r);
+  padding:1.25rem;
+  font-size:.88rem;color:var(--text2);
+  font-style:italic;line-height:1.7;
+  transition:all .25s;
+}
+.hope-note:hover{background:rgba(107,170,126,.07);border-color:rgba(107,170,126,.2)}
+.hope-note-name{
+  display:block;margin-top:.75rem;
+  font-size:.75rem;color:var(--text3);
+  font-style:normal;letter-spacing:.04em;
+}
+.hope-add{
+  max-width:640px;margin:0 auto;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--rl);padding:2rem;
+}
+.hope-input{
+  width:100%;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--rs);padding:.85rem 1rem;
+  color:var(--text1);font-family:'Nunito',sans-serif;
+  font-size:.9rem;resize:none;outline:none;
+  transition:border-color .2s;
+  line-height:1.6;height:80px;
+  font-style:italic;margin-bottom:.75rem;
+}
+.hope-input:focus{border-color:var(--sage)}
+.hope-input::placeholder{color:var(--text3)}
+.hope-row{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.hope-name-input{
+  flex:1;min-width:140px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--rs);padding:.6rem 1rem;
+  color:var(--text1);font-family:'Nunito',sans-serif;
+  font-size:.85rem;outline:none;
+  transition:border-color .2s;
+}
+.hope-name-input:focus{border-color:var(--sage)}
+.hope-name-input::placeholder{color:var(--text3)}
+
+/* ══ CRISIS ══ */
+.crisis-section{
+  background:linear-gradient(135deg,#1a0808 0%,#2d1010 100%);
+  text-align:center;padding:5rem 1.5rem;
+}
+.crisis-pulse{
+  display:inline-block;
+  width:60px;height:60px;border-radius:50%;
+  background:rgba(180,50,50,.3);
+  margin-bottom:1.75rem;
+  position:relative;
+  animation:pulseCrisis 2s ease-in-out infinite;
+}
+.crisis-pulse::after{
+  content:'❤️';font-size:1.6rem;
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+}
+@keyframes pulseCrisis{
+  0%,100%{box-shadow:0 0 0 0 rgba(180,50,50,.4)}
+  50%{box-shadow:0 0 0 20px rgba(180,50,50,0)}
+}
+.crisis-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:300;margin-bottom:1rem;
+}
+.crisis-sub{
+  color:rgba(255,255,255,.7);max-width:540px;
+  margin:0 auto 2.5rem;line-height:1.9;
+}
+.crisis-numbers{
+  display:flex;gap:1.25rem;
+  justify-content:center;flex-wrap:wrap;
+  max-width:800px;margin:0 auto;
+}
+.crisis-num-card{
+  flex:1;min-width:180px;max-width:240px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--r);padding:1.5rem;
+}
+.crisis-num-card h3{color:rgba(255,255,255,.9);margin-bottom:.25rem;font-size:1rem}
+.crisis-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;font-weight:600;
+  color:#ff9999;margin:.3rem 0;display:block;
+  letter-spacing:.05em;
+}
+.crisis-num-desc{font-size:.8rem;color:rgba(255,255,255,.55)}
+
+/* ══ RESOURCES ══ */
+.resources-section{
+  background:linear-gradient(180deg,var(--g2) 0%,var(--g1) 100%);
+}
+.resources-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.25rem;
+}
+.resource-card{
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--rl);padding:1.75rem;
+  transition:all .3s;
+}
+.resource-card:hover{border-color:rgba(107,170,126,.25);transform:translateY(-3px)}
+.resource-icon{font-size:1.6rem;margin-bottom:.75rem;display:block}
+.resource-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;margin-bottom:.4rem;color:var(--text1);
+}
+.resource-desc{font-size:.85rem;color:var(--text2);line-height:1.75;margin-bottom:.85rem}
+.resource-badge{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:rgba(107,170,126,.1);
+  border:1px solid rgba(107,170,126,.2);
+  color:var(--sage);
+  font-size:.73rem;padding:.25rem .75rem;
+  border-radius:20px;letter-spacing:.04em;
+}
+
+/* ══ FOOTER ══ */
+footer{
+  background:#060f0c;
+  padding:4rem 1.5rem 2rem;
+  text-align:center;
+}
+.footer-inner{max-width:900px;margin:0 auto}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:300;
+  color:var(--sage);margin-bottom:.5rem;
+  letter-spacing:.05em;
+}
+.footer-tagline{
+  font-size:.85rem;color:var(--text3);
+  margin-bottom:2.5rem;letter-spacing:.06em;
+  font-style:italic;
+}
+.footer-links{
+  display:flex;gap:1.5rem;
+  justify-content:center;flex-wrap:wrap;
+  margin-bottom:2.5rem;list-style:none;
+}
+.footer-links a{
+  font-size:.82rem;color:var(--text3);
+  text-decoration:none;transition:color .2s;
+  letter-spacing:.04em;
+}
+.footer-links a:hover{color:var(--sage)}
+.footer-disclaimer{
+  font-size:.78rem;color:var(--text3);
+  max-width:600px;margin:0 auto;
+  line-height:1.8;border-top:1px solid rgba(255,255,255,.05);
+  padding-top:1.5rem;
+}
+
+/* ══ NOTIFICATION TOAST ══ */
+.toast{
+  position:fixed;bottom:2rem;right:1.5rem;
+  background:rgba(13,31,26,.95);
+  border:1px solid rgba(107,170,126,.3);
+  border-radius:var(--r);
+  padding:1rem 1.5rem;
+  max-width:320px;z-index:500;
+  transform:translateY(120px);opacity:0;
+  transition:all .4s cubic-bezier(.4,0,.2,1);
+  backdrop-filter:blur(12px);
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-title{
+  font-size:.85rem;font-weight:600;
+  color:var(--sage);margin-bottom:.3rem;
+}
+.toast-msg{font-size:.82rem;color:var(--text2);line-height:1.6}
+.toast-close{
+  position:absolute;top:.5rem;right:.75rem;
+  background:none;border:none;color:var(--text3);
+  cursor:pointer;font-size:1rem;line-height:1;
+}
+
+/* ══ SOS MODAL ══ */
+.sos-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.75);z-index:1000;
+  align-items:center;justify-content:center;
+  backdrop-filter:blur(8px);
+}
+.sos-overlay.open{display:flex}
+.sos-modal{
+  background:#1a0808;
+  border:1px solid rgba(180,50,50,.3);
+  border-radius:var(--rl);padding:2.5rem;
+  max-width:460px;width:90%;text-align:center;
+}
+.sos-modal h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;color:#ff9999;
+  margin-bottom:.5rem;
+}
+.sos-modal > p{color:rgba(255,255,255,.7);margin-bottom:1.5rem}
+.sos-big-number{
+  font-size:3rem;font-weight:700;
+  color:#ff9999;display:block;
+  letter-spacing:.08em;margin:.3rem 0;
+}
+.sos-number-label{
+  font-size:.82rem;color:rgba(255,255,255,.5);
+  display:block;margin-bottom:1.25rem;
+}
+.sos-divider{
+  border:none;border-top:1px solid rgba(255,255,255,.08);
+  margin:1.25rem 0;
+}
+.sos-modal-close{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.6);border-radius:20px;
+  padding:.6rem 1.5rem;cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  transition:all .2s;margin-top:.5rem;
+}
+
+/* ══ RESPONSIVO ══ */
+@media(max-width:768px){
+  nav{padding:.75rem 1rem}
+  .nav-menu{display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;gap:0;
+    background:rgba(13,31,26,.97);
+    padding:1rem 0;border-bottom:1px solid rgba(107,170,126,.15)}
+  .nav-menu.open{display:flex}
+  .nav-menu li{padding:.6rem 1.5rem}
+  .hamburger{display:flex}
+  .hero h1{font-size:2.8rem}
+  .daily-card{padding:2rem 1.25rem}
+  .thought-row{grid-template-columns:1fr;gap:.75rem}
+  .thought-arrow{display:none}
+  .diary-header,.diary-body,.diary-footer{padding-left:1.25rem;padding-right:1.25rem}
+  section{padding:4rem 1.25rem}
+}
+@media(max-width:480px){
+  .hero h1{font-size:2.2rem}
+  .hero-btns{flex-direction:column;align-items:center}
+  .btn-glow,.btn-ghost{width:100%;max-width:280px;text-align:center}
+  .mood-wheel{gap:.6rem}
+  .mood-item{min-width:68px;padding:.9rem .6rem}
+  .crisis-numbers{flex-direction:column;align-items:center}
+  .crisis-num-card{max-width:100%;width:100%}
+}
+
+/* ══ SOUND PLAYER ══ */
+.sound-section{background:linear-gradient(160deg,#060f0c 0%,var(--g3) 100%)}
+.sound-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;max-width:900px;margin:0 auto 2rem}
+.sound-btn{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--rl);padding:1.5rem 1rem;text-align:center;
+  cursor:pointer;transition:all .3s;display:flex;flex-direction:column;
+  align-items:center;gap:.6rem;
+}
+.sound-btn:hover,.sound-btn.playing{background:rgba(107,170,126,.12);border-color:rgba(107,170,126,.3);transform:translateY(-3px)}
+.sound-btn.playing .sound-icon{animation:soundPulse 1s ease-in-out infinite}
+.sound-icon{font-size:2rem}
+.sound-name{font-size:.82rem;color:var(--text2);letter-spacing:.04em}
+.sound-eq{display:flex;gap:3px;align-items:flex-end;height:20px;opacity:0}
+.sound-btn.playing .sound-eq{opacity:1}
+.sound-eq span{width:3px;background:var(--sage);border-radius:2px;animation:eqBar .8s ease-in-out infinite}
+.sound-eq span:nth-child(1){height:6px;animation-delay:0s}
+.sound-eq span:nth-child(2){height:14px;animation-delay:.1s}
+.sound-eq span:nth-child(3){height:10px;animation-delay:.2s}
+.sound-eq span:nth-child(4){height:18px;animation-delay:.3s}
+.sound-eq span:nth-child(5){height:8px;animation-delay:.4s}
+@keyframes soundPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes eqBar{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.4)}}
+.sound-vol{max-width:340px;margin:0 auto;display:flex;align-items:center;gap:1rem}
+.sound-vol input[type=range]{
+  flex:1;-webkit-appearance:none;height:3px;
+  background:rgba(255,255,255,.1);border-radius:2px;outline:none;cursor:pointer;
+}
+.sound-vol input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--sage);cursor:pointer;
+}
+.sound-label{font-size:.78rem;color:var(--text3);letter-spacing:.06em}
+
+/* ══ MEDITATION ══ */
+.meditation-section{background:linear-gradient(180deg,var(--g3) 0%,#060c14 100%)}
+.med-tabs{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.med-tab{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--text3);border-radius:20px;padding:.45rem 1.1rem;font-size:.8rem;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.med-tab.active{background:rgba(155,143,192,.15);border-color:var(--lav);color:var(--lav)}
+.med-player{
+  max-width:600px;margin:0 auto;
+  background:rgba(255,255,255,.04);border:1px solid rgba(155,143,192,.2);
+  border-radius:var(--rl);padding:2.5rem;text-align:center;
+}
+.med-orb{
+  width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(155,143,192,.4) 0%,rgba(155,143,192,.1) 60%,transparent 100%);
+  border:2px solid var(--lav);
+  margin:0 auto 1.5rem;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;
+  animation:orbFloat 4s ease-in-out infinite;
+}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.05)}}
+.med-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;color:var(--text1);margin-bottom:.5rem}
+.med-duration{font-size:.78rem;color:var(--text3);letter-spacing:.1em;margin-bottom:1.25rem;text-transform:uppercase}
+.med-text{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  color:var(--text2);line-height:2;font-size:1rem;
+  min-height:5rem;margin-bottom:1.5rem;
+  transition:opacity .6s;
+}
+.med-progress{
+  width:100%;height:3px;background:rgba(255,255,255,.08);
+  border-radius:2px;margin-bottom:1.25rem;overflow:hidden;
+}
+.med-progress-fill{
+  height:100%;background:linear-gradient(90deg,var(--lav),var(--sage));
+  width:0%;transition:width .5s linear;border-radius:2px;
+}
+.med-controls{display:flex;gap:.75rem;justify-content:center}
+.med-btn{background:rgba(155,143,192,.15);border:1px solid rgba(155,143,192,.25);color:var(--lav);border-radius:20px;padding:.55rem 1.4rem;font-size:.85rem;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.med-btn:hover{background:rgba(155,143,192,.25)}
+.med-btn.primary{background:linear-gradient(135deg,#6b5a8a,#4a3d6e);border-color:var(--lav)}
+
+/* ══ QUIZ ══ */
+.quiz-section{background:var(--g2)}
+.quiz-box{max-width:680px;margin:0 auto;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:var(--rl);overflow:hidden}
+.quiz-header{padding:1.75rem 2rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.quiz-progress-bar{height:3px;background:rgba(255,255,255,.08);border-radius:2px;margin-bottom:1rem;overflow:hidden}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--sage),var(--sky));transition:width .4s ease;border-radius:2px}
+.quiz-q-num{font-size:.75rem;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.quiz-question{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--text1);line-height:1.6}
+.quiz-body{padding:1.5rem 2rem}
+.quiz-options{display:flex;flex-direction:column;gap:.75rem}
+.quiz-opt{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--r);padding:1rem 1.25rem;cursor:pointer;
+  font-size:.9rem;color:var(--text2);transition:all .2s;text-align:left;
+  font-family:'Nunito',sans-serif;
+}
+.quiz-opt:hover{background:rgba(107,170,126,.1);border-color:rgba(107,170,126,.3);color:var(--text1)}
+.quiz-opt.selected{background:rgba(107,170,126,.15);border-color:var(--sage);color:var(--sage)}
+.quiz-result{padding:2rem;text-align:center;display:none;animation:fadeUp .5s ease}
+.quiz-result.show{display:block}
+.quiz-result-emoji{font-size:3rem;margin-bottom:1rem}
+.quiz-result-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-style:italic;color:var(--sage);margin-bottom:1rem}
+.quiz-result-text{color:var(--text2);line-height:1.9;font-size:.95rem;margin-bottom:1.5rem}
+.quiz-result-tips{text-align:left;background:rgba(107,170,126,.07);border-radius:var(--r);padding:1.25rem;margin-bottom:1.5rem}
+.quiz-result-tips h4{color:var(--sage);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.75rem}
+.quiz-result-tips li{color:var(--text2);font-size:.88rem;line-height:1.8;margin-left:1.1rem;margin-bottom:.3rem}
+
+/* ══ 30 DAY PLAN ══ */
+.plan-section{background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 100%)}
+.plan-header{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.plan-week-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--text3);border-radius:20px;padding:.45rem 1.1rem;font-size:.82rem;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.plan-week-btn.active{background:rgba(107,170,126,.15);border-color:var(--sage);color:var(--sage)}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.85rem}
+.plan-day{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--r);padding:1rem;cursor:pointer;transition:all .25s;
+  position:relative;
+}
+.plan-day:hover{border-color:rgba(107,170,126,.2);background:rgba(107,170,126,.06)}
+.plan-day.done{border-color:rgba(107,170,126,.4);background:rgba(107,170,126,.1)}
+.plan-day.done::after{content:'✓';position:absolute;top:.5rem;right:.65rem;color:var(--sage);font-size:.9rem;font-weight:700}
+.plan-day-num{font-size:.72rem;color:var(--text3);letter-spacing:.08em;margin-bottom:.4rem;font-weight:600;text-transform:uppercase}
+.plan-day-emoji{font-size:1.4rem;margin-bottom:.4rem;display:block}
+.plan-day-task{font-size:.8rem;color:var(--text2);line-height:1.5}
+
+/* ══ AFFIRMATION GENERATOR ══ */
+.affirmgen-section{background:linear-gradient(135deg,#0a1520 0%,#0d1f1a 100%)}
+.affirmgen-box{
+  max-width:700px;margin:0 auto;
+  background:rgba(255,255,255,.04);border:1px solid rgba(201,169,110,.2);
+  border-radius:var(--rl);padding:3rem 2.5rem;text-align:center;
+}
+.affirmgen-category{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.affirmgen-cat-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--text3);border-radius:20px;padding:.4rem 1rem;font-size:.8rem;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.affirmgen-cat-btn.active{background:rgba(201,169,110,.15);border-color:var(--gold);color:var(--gold)}
+.affirm-display{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,3vw,1.9rem);
+  font-style:italic;font-weight:300;line-height:1.6;
+  color:var(--text1);min-height:5rem;margin-bottom:1rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .4s;
+}
+.affirm-sub{font-size:.82rem;color:var(--text3);margin-bottom:2rem;letter-spacing:.06em}
+.affirm-btn-row{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.affirm-copy-msg{font-size:.82rem;color:var(--sage);margin-top:.75rem;height:1.2rem;transition:opacity .3s}
+
+/* ══ GRATITUDE ══ */
+.gratitude-section{background:var(--g3)}
+.gratitude-box{max-width:680px;margin:0 auto}
+.gratitude-items{display:flex;flex-direction:column;gap:.85rem;margin-bottom:1.5rem}
+.gratitude-item{
+  display:flex;align-items:center;gap:.85rem;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--r);padding:.85rem 1.1rem;
+}
+.gratitude-item span{color:var(--gold);font-size:1.1rem;flex-shrink:0}
+.gratitude-input{
+  flex:1;background:transparent;border:none;outline:none;
+  color:var(--text1);font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-style:italic;
+}
+.gratitude-input::placeholder{color:var(--text3)}
+.gratitude-footer{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.gratitude-result{
+  margin-top:1.5rem;background:rgba(201,169,110,.08);
+  border:1px solid rgba(201,169,110,.2);border-radius:var(--r);
+  padding:1.25rem;display:none;text-align:center;
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.05rem;color:var(--gold);line-height:1.8;
+}
+.gratitude-result.show{display:block;animation:fadeUp .4s ease}
+
+/* ══ LETTERS ══ */
+.letters-section{background:linear-gradient(180deg,var(--g2) 0%,var(--g1) 100%)}
+.letters-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.letter-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  border-left:3px solid var(--sage);border-radius:0 var(--rl) var(--rl) 0;
+  padding:2rem;transition:all .3s;
+}
+.letter-card:nth-child(2){border-left-color:var(--gold)}
+.letter-card:nth-child(3){border-left-color:var(--sky)}
+.letter-card:nth-child(4){border-left-color:var(--rose)}
+.letter-card:hover{transform:translateX(4px)}
+.letter-to{font-size:.75rem;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}
+.letter-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--text1);margin-bottom:1rem}
+.letter-text{font-size:.88rem;color:var(--text2);line-height:1.9;font-style:italic}
+.letter-sig{font-size:.8rem;color:var(--text3);margin-top:1rem;font-style:normal}
+
+/* ══ SCIENCE ══ */
+.science-section{background:var(--g1)}
+.science-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.science-card{
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);
+  border-radius:var(--rl);padding:1.75rem;transition:all .3s;
+}
+.science-card:hover{border-color:rgba(122,179,201,.25);transform:translateY(-3px)}
+.science-stat{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:300;color:var(--sky);
+  line-height:1;margin-bottom:.4rem;
+}
+.science-label{font-size:.82rem;color:var(--text2);line-height:1.75}
+.science-source{font-size:.72rem;color:var(--text3);margin-top:.75rem;font-style:italic}
+
+/* ══ MINI GAMES ══ */
+.games-section{background:linear-gradient(160deg,var(--g3) 0%,var(--g2) 100%)}
+.games-tabs{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.game-tab{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--text3);border-radius:20px;padding:.45rem 1.1rem;font-size:.8rem;cursor:pointer;font-family:'Nunito',sans-serif;transition:all .2s}
+.game-tab.active{background:rgba(196,122,138,.15);border-color:var(--rose);color:var(--rose)}
+.game-panel{display:none;max-width:600px;margin:0 auto}
+.game-panel.active{display:block;animation:fadeUp .35s ease}
+/* Word game */
+.word-game-display{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--rl);padding:2.5rem;text-align:center;margin-bottom:1.25rem;
+}
+.word-game-word{
+  font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-style:italic;
+  color:var(--rose);margin-bottom:.5rem;letter-spacing:.05em;
+}
+.word-game-def{font-size:.9rem;color:var(--text2);line-height:1.75}
+/* Color therapy */
+.color-therapy{display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+.color-swatch{
+  width:100%;max-width:380px;height:200px;border-radius:var(--rl);
+  transition:background .8s ease;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;
+}
+.color-grid{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center}
+.color-dot{
+  width:44px;height:44px;border-radius:50%;cursor:pointer;
+  transition:transform .2s;border:2px solid transparent;
+}
+.color-dot:hover{transform:scale(1.15)}
+.color-dot.sel{border-color:white;transform:scale(1.2)}
+/* Bubble pop */
+.bubble-area{
+  width:100%;height:280px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);border-radius:var(--rl);
+  position:relative;overflow:hidden;cursor:crosshair;
+}
+.bubble{
+  position:absolute;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;cursor:pointer;
+  transition:transform .1s;
+  animation:bubbleRise linear forwards;
+  user-select:none;
+}
+.bubble:hover{transform:scale(1.1)}
+@keyframes bubbleRise{from{transform:translateY(0)}to{transform:translateY(-320px)}}
+.bubble-score{text-align:center;font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--rose);margin-bottom:1rem}
+
+/* ══ STORIES ══ */
+.stories-section{background:var(--g2)}
+.stories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.story-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:var(--rl);overflow:hidden;transition:all .3s;
+}
+.story-card:hover{transform:translateY(-4px);border-color:rgba(107,170,126,.2)}
+.story-header{padding:1.5rem 1.75rem 0}
+.story-tag{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);font-weight:600;margin-bottom:.5rem;display:block}
+.story-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--text1);margin-bottom:.75rem}
+.story-body{padding:0 1.75rem 1.75rem;font-size:.88rem;color:var(--text2);line-height:1.9}
+.story-read-more{
+  display:inline-block;margin-top:.85rem;
+  font-size:.78rem;color:var(--sage);cursor:pointer;
+  letter-spacing:.04em;border-bottom:1px solid rgba(107,170,126,.3);
+  padding-bottom:2px;
+}
+.story-full{display:none;margin-top:.75rem;border-top:1px solid rgba(255,255,255,.06);padding-top:.75rem}
+.story-full.open{display:block}
+
+/* ══ SLEEP ══ */
+.sleep-section{background:linear-gradient(180deg,#04090f 0%,var(--g3) 100%)}
+.sleep-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-bottom:2.5rem}
+.sleep-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(122,179,201,.12);
+  border-radius:var(--rl);padding:1.75rem;
+}
+.sleep-icon{font-size:1.8rem;margin-bottom:.75rem;display:block}
+.sleep-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--sky);margin-bottom:.5rem}
+.sleep-desc{font-size:.85rem;color:var(--text2);line-height:1.75}
+.sleep-ritual{
+  max-width:680px;margin:0 auto;
+  background:rgba(122,179,201,.06);border:1px solid rgba(122,179,201,.15);
+  border-radius:var(--rl);padding:2rem;
+}
+.sleep-ritual h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;color:var(--sky);margin-bottom:1.25rem;text-align:center}
+.ritual-steps{display:flex;flex-direction:column;gap:.85rem}
+.ritual-step{display:flex;gap:.85rem;align-items:flex-start}
+.ritual-time{font-size:.78rem;color:var(--sky);font-weight:700;letter-spacing:.06em;min-width:55px;padding-top:2px}
+.ritual-desc{font-size:.88rem;color:var(--text2);line-height:1.7}
+
+</style>
+</head>
+<body>
+
+<canvas id="particleCanvas"></canvas>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <button class="toast-close" onclick="closeToast()">×</button>
+  <div class="toast-title" id="toastTitle">💚 Mensagem para você</div>
+  <div class="toast-msg" id="toastMsg"></div>
+</div>
+
+<!-- SOS MODAL -->
+<div class="sos-overlay" id="sosOverlay">
+  <div class="sos-modal">
+    <h2>Você não está sozinho</h2>
+    <p>Se você estiver em crise, pensando em se machucar ou precisando de apoio urgente, ligue agora:</p>
+    <span class="sos-big-number">188</span>
+    <span class="sos-number-label">CVV — Centro de Valorização da Vida<br>24 horas por dia • gratuito</span>
+    <hr class="sos-divider">
+    <p style="font-size:.85rem;color:rgba(255,255,255,.5);margin-bottom:.5rem">SAMU: <strong style="color:#ff9999">192</strong> &nbsp;|&nbsp; Bombeiros: <strong style="color:#ff9999">193</strong></p>
+    <p style="font-size:.82rem;color:rgba(255,255,255,.45);margin-bottom:1rem">Você pode ir ao pronto-socorro mais próximo.<br>Peça ajuda. Sua vida tem valor imenso.</p>
+    <button class="sos-modal-close" onclick="document.getElementById('sosOverlay').classList.remove('open')">Fechar</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="logo" onclick="scrollTop()">
+    <span class="logo-leaf">🌿</span> Luz Interior
+  </div>
+  <ul class="nav-menu" id="navMenu">
+    <li><a href="#mensagens" onclick="closeMenu()">Mensagens</a></li>
+    <li><a href="#respiracao" onclick="closeMenu()">Respiração</a></li>
+    <li><a href="#humor" onclick="closeMenu()">Humor</a></li>
+    <li><a href="#ferramentas" onclick="closeMenu()">Ferramentas</a></li>
+    <li><a href="#diario" onclick="closeMenu()">Diário</a></li>
+    <li><a href="#mural" onclick="closeMenu()">Mural</a></li>
+    <li><a href="#recursos" onclick="closeMenu()">Recursos</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:.75rem">
+    <button class="sos-btn" onclick="document.getElementById('sosOverlay').classList.add('open')">🆘 Ajuda urgente</button>
+    <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">✦ Um espaço de cura e acolhimento</div>
+  <h1>Você merece sentir<br><em>paz e leveza</em></h1>
+  <p class="hero-sub">Bem-vindo a um lugar criado com amor para quem enfrenta ansiedade, depressão ou simplesmente precisa respirar. Aqui você não está sozinho.</p>
+  <div class="hero-btns">
+    <button class="btn-glow" onclick="scrollTo('respiracao')">🌬 Respirar agora</button>
+    <button class="btn-ghost" onclick="scrollTo('mensagens')">💬 Ver mensagens</button>
+  </div>
+  <div class="hero-scroll">Role para baixo</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- MENSAGEM DO DIA -->
+<section class="daily-section" id="mensagens">
+  <div class="sec-inner">
+    <span class="sec-label">✦ renovada automaticamente</span>
+    <h2 class="sec-title">Mensagem <em>do Momento</em></h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Uma nova mensagem cuidadosamente escolhida para o momento do seu dia. Deixe que ela toque seu coração.</p>
+    <div class="daily-card">
+      <span class="daily-time" id="dailyTime"></span>
+      <span class="daily-category" id="dailyCategory">Para você</span>
+      <div class="daily-quote" id="dailyQuote"></div>
+      <div class="daily-author" id="dailyAuthor"></div>
+      <div class="daily-actions">
+        <button class="action-btn" onclick="nextMessage()">✨ Nova mensagem</button>
+        <button class="action-btn" id="likeBtn" onclick="toggleLike()">🤍 Guardar no coração</button>
+        <button class="action-btn" onclick="shareMessage()">↗ Compartilhar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERSOS -->
+<section class="verses-section">
+  <div class="sec-inner">
+    <span class="sec-label">✦ palavras que abraçam</span>
+    <h2 class="sec-title">Versos <em>Aconchegantes</em></h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Poesia e prosa que falam diretamente à alma de quem sente demais e carrega muito.</p>
+    <div class="verses-grid" id="versesGrid"></div>
+  </div>
+</section>
+
+<!-- RESPIRAÇÃO -->
+<section class="breath-section" id="respiracao">
+  <div class="sec-inner">
+    <span class="sec-label">✦ técnica baseada em evidências</span>
+    <h2 class="sec-title" style="color:var(--sky)">Exercício de <em style="color:var(--sky)">Respiração</em></h2>
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--sky),transparent)"></div>
+    <p class="sec-desc">A respiração profunda ativa o nervo vago e reduz o cortisol em minutos. Escolha uma técnica:</p>
+    <div class="breath-tabs">
+      <button class="breath-tab active" onclick="setBreathTech(this,'4-4-6','Inspire 4s — Segure 4s — Expire 6s')">4-4-6 Relaxante</button>
+      <button class="breath-tab" onclick="setBreathTech(this,'4-7-8','Inspire 4s — Segure 7s — Expire 8s')">4-7-8 Sono</button>
+      <button class="breath-tab" onclick="setBreathTech(this,'box','Inspire 4s — Segure 4s — Expire 4s — Segure 4s')">Box Breathing</button>
+    </div>
+    <div class="breath-scene">
+      <div class="breath-ring"></div>
+      <div class="breath-ring"></div>
+      <div class="breath-ring"></div>
+      <div class="breath-core" id="breathCore" onclick="startBreathing()">Toque para<br>começar</div>
+    </div>
+    <div class="breath-label" id="breathLabel"></div>
+    <div class="breath-count" id="breathCount"></div>
+    <button class="btn-glow" style="background:linear-gradient(135deg,var(--sky-deep,#5a8fab),#3a6f8a)" onclick="startBreathing()">▶ Iniciar / Reiniciar</button>
+  </div>
+</section>
+
+<!-- HUMOR -->
+<section class="mood-section" id="humor">
+  <div class="sec-inner">
+    <span class="sec-label">✦ como você está agora</span>
+    <h2 class="sec-title">Registro de <em>Humor</em></h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Identificar emoções é o primeiro passo para lidar com elas. Toque em como você se sente agora:</p>
+    <div class="mood-wheel" id="moodWheel"></div>
+    <div class="mood-result" id="moodResult">
+      <div class="mood-result-title" id="moodResultTitle"></div>
+      <p id="moodResultText"></p>
+      <div class="mood-tip" id="moodResultTip"></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTO MESSAGES -->
+<section class="auto-section">
+  <div class="sec-inner">
+    <span class="sec-label">✦ mensagens automáticas por tema</span>
+    <h2 class="sec-title">Apoio <em>Personalizado</em></h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Clique em "nova mensagem" em qualquer cartão para receber palavras de apoio específicas para aquele sentimento.</p>
+    <div class="auto-grid" id="autoGrid"></div>
+  </div>
+</section>
+
+<!-- FERRAMENTAS -->
+<section class="tools-section" id="ferramentas">
+  <div class="sec-inner">
+    <span class="sec-label">✦ técnicas terapêuticas</span>
+    <h2 class="sec-title">Ferramentas <em>de Cura</em></h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Técnicas usadas na terapia cognitivo-comportamental adaptadas para prática diária.</p>
+    <div class="tools-tabs">
+      <button class="tool-tab active" onclick="showTool(this,'grounding')">🌱 Técnica 5-4-3-2-1</button>
+      <button class="tool-tab" onclick="showTool(this,'timer')">⏱ Timer de Crise</button>
+      <button class="tool-tab" onclick="showTool(this,'thoughts')">🧠 Reestruturação</button>
+      <button class="tool-tab" onclick="showTool(this,'care')">🌸 Plano de Cuidado</button>
+    </div>
+    <div class="tool-panel active" id="tool-grounding">
+      <div class="grounding-grid">
+        <div class="grounding-card">
+          <div class="grounding-number">5</div>
+          <div class="grounding-title">coisas que você vê</div>
+          <div class="grounding-desc">Olhe ao redor e nomeie 5 coisas que seus olhos encontram agora neste momento.</div>
+        </div>
+        <div class="grounding-card">
+          <div class="grounding-number">4</div>
+          <div class="grounding-title">coisas que você toca</div>
+          <div class="grounding-desc">Toque superfícies ao seu redor. Sinta a textura, temperatura, peso de 4 coisas.</div>
+        </div>
+        <div class="grounding-card">
+          <div class="grounding-number">3</div>
+          <div class="grounding-title">coisas que você ouve</div>
+          <div class="grounding-desc">Feche os olhos por um instante. Quais 3 sons você consegue identificar agora?</div>
+        </div>
+        <div class="grounding-card">
+          <div class="grounding-number">2</div>
+          <div class="grounding-title">coisas que você cheira</div>
+          <div class="grounding-desc">Respire fundo. Note 2 odores presentes — café, ar fresco, perfume, madeira...</div>
+        </div>
+        <div class="grounding-card">
+          <div class="grounding-number">1</div>
+          <div class="grounding-title">coisa que você saboreia</div>
+          <div class="grounding-desc">Identifique 1 sabor que está na sua boca agora. Isso ancora você no presente.</div>
+        </div>
+      </div>
+    </div>
+    <div class="tool-panel" id="tool-timer">
+      <div class="timer-box">
+        <p style="color:var(--text2);margin-bottom:1.75rem;font-size:.95rem;line-height:1.8">Quando a ansiedade chega, ela mente dizendo que vai durar para sempre. Este temporizador mostra que cada onda de ansiedade dura entre <strong style="color:var(--sage)">90 segundos a 5 minutos</strong>. Respire e observe a onda passar.</p>
+        <div class="timer-circle" id="timerCircle">
+          <svg class="timer-svg" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="95" fill="none" stroke="rgba(107,170,126,.1)" stroke-width="3"/>
+            <circle class="timer-circle-path" id="timerPath" cx="100" cy="100" r="95"/>
+          </svg>
+          <span id="timerDisplay">5:00</span>
+        </div>
+        <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem">
+          <button class="action-btn" onclick="setTimer(90)">1:30</button>
+          <button class="action-btn" onclick="setTimer(180)">3:00</button>
+          <button class="action-btn" onclick="setTimer(300)">5:00</button>
+        </div>
+        <button class="btn-glow" onclick="startTimer()">▶ Iniciar temporizador</button>
+        <p style="margin-top:1rem;font-size:.82rem;color:var(--text3);font-style:italic">"Esta sensação vai passar. Você já sobreviveu a todas as anteriores."</p>
+      </div>
+    </div>
+    <div class="tool-panel" id="tool-thoughts">
+      <div class="thought-journal">
+        <p style="text-align:center;color:var(--text2);margin-bottom:1.75rem;font-size:.92rem;line-height:1.8">O pensamento negativo automático raramente reflete a realidade. Escreva o pensamento e veja como reformulá-lo com compaixão:</p>
+        <div class="thought-row">
+          <div>
+            <div class="thought-label">Pensamento automático</div>
+            <textarea class="thought-input" id="thoughtNeg" placeholder="Ex: Sou incapaz de fazer nada certo..."></textarea>
+          </div>
+          <div class="thought-arrow">→</div>
+          <div>
+            <div class="thought-label">Versão mais compassiva</div>
+            <textarea class="thought-input" id="thoughtPos" placeholder="Ex: Estou passando por um momento difícil, mas já superei desafios antes..."></textarea>
+          </div>
+        </div>
+        <div style="text-align:center">
+          <button class="btn-glow" onclick="reframeThought()">✨ Ajudar a reformular</button>
+        </div>
+        <div id="reframeResult" style="margin-top:1.25rem;display:none">
+          <div style="background:rgba(107,170,126,.08);border:1px solid rgba(107,170,126,.2);border-radius:var(--r);padding:1.25rem;font-style:italic;color:var(--text2);line-height:1.9;font-family:'Cormorant Garamond',serif;font-size:1.05rem" id="reframeText"></div>
+        </div>
+      </div>
+    </div>
+    <div class="tool-panel" id="tool-care">
+      <div style="max-width:760px;margin:0 auto">
+        <p style="text-align:center;color:var(--text2);margin-bottom:2rem;font-size:.92rem;line-height:1.8">Nos dias difíceis, ter um plano de cuidado pronto ajuda. Marque o que você pode fazer <em>agora</em>:</p>
+        <div class="care-grid" id="careChecklist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIÁRIO -->
+<section class="diary-section" id="diario">
+  <div class="sec-inner">
+    <span class="sec-label">✦ seu espaço seguro</span>
+    <h2 class="sec-title">Diário de <em>Reflexão</em></h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Escrever o que sentimos ajuda o cérebro a processar emoções. Este espaço é só seu.</p>
+    <div class="diary-wrapper">
+      <div class="diary-prompts-scroll" id="diaryChips"></div>
+      <div class="diary-card">
+        <div class="diary-header">
+          <div class="diary-prompt-display" id="diaryPromptDisplay">"O que seu coração precisaria ouvir agora?"</div>
+        </div>
+        <div class="diary-body">
+          <textarea class="diary-area" id="diaryArea" placeholder="Escreva livremente... sem julgamentos, sem filtros. Só você e suas palavras."></textarea>
+        </div>
+        <div class="diary-footer">
+          <span class="diary-meta" id="diaryMeta">0 palavras · <span id="diaryDate"></span></span>
+          <button class="diary-save-btn" onclick="saveDiary()">Guardar reflexão ✓</button>
+        </div>
+      </div>
+      <div class="diary-saved-msg" id="diarySavedMsg">✦ Reflexão guardada. Você deu um passo importante para si mesmo. ✦</div>
+    </div>
+  </div>
+</section>
+
+<!-- CUIDADO -->
+<section class="care-section">
+  <div class="sec-inner">
+    <span class="sec-label">✦ práticas diárias</span>
+    <h2 class="sec-title">Autocuidado <em>que Transforma</em></h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Pequenos gestos diários constroem uma mente mais forte e um coração mais tranquilo.</p>
+    <div class="care-grid" id="careGrid"></div>
+  </div>
+</section>
+
+<!-- MURAL DE ESPERANÇA -->
+<section class="hope-section" id="mural">
+  <div class="sec-inner">
+    <span class="sec-label">✦ mural da comunidade</span>
+    <h2 class="sec-title">Mural de <em>Esperança</em></h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Palavras reais de pessoas que passaram por momentos difíceis e escolheram continuar. Adicione a sua voz.</p>
+    <div class="hope-wall" id="hopeWall"></div>
+    <div class="hope-add">
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--text2);margin-bottom:1rem;font-size:1rem">Deixe uma mensagem de esperança para quem vai ler depois de você:</p>
+      <textarea class="hope-input" id="hopeInput" placeholder="Escreva algo que te ajudou a continuar..."></textarea>
+      <div class="hope-row">
+        <input class="hope-name-input" id="hopeName" type="text" placeholder="Seu nome ou apelido (opcional)">
+        <button class="btn-glow" style="font-size:.85rem;padding:.6rem 1.5rem" onclick="addHope()">Publicar no mural ✦</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRISE -->
+<section class="crisis-section">
+  <div style="position:relative;z-index:1;max-width:900px;margin:0 auto">
+    <div class="crisis-pulse"></div>
+    <h2 class="crisis-title">Se você precisar de ajuda agora</h2>
+    <p class="crisis-sub">Não existe momento errado para pedir ajuda. Se você estiver com pensamentos de se machucar, essas pessoas estão esperando sua ligação.</p>
+    <div class="crisis-numbers">
+      <div class="crisis-num-card">
+        <h3>CVV</h3>
+        <span class="crisis-num">188</span>
+        <div class="crisis-num-desc">Apoio emocional gratuito 24h</div>
+      </div>
+      <div class="crisis-num-card">
+        <h3>SAMU</h3>
+        <span class="crisis-num">192</span>
+        <div class="crisis-num-desc">Emergências médicas</div>
+      </div>
+      <div class="crisis-num-card">
+        <h3>Bombeiros</h3>
+        <span class="crisis-num">193</span>
+        <div class="crisis-num-desc">Emergências gerais</div>
+      </div>
+      <div class="crisis-num-card">
+        <h3>CVV Chat</h3>
+        <span class="crisis-num" style="font-size:1.2rem;letter-spacing:0">cvv.org.br</span>
+        <div class="crisis-num-desc">Chat online disponível</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section class="resources-section" id="recursos">
+  <div class="sec-inner">
+    <span class="sec-label">✦ apoio profissional</span>
+    <h2 class="sec-title">Recursos & <em>Ajuda Profissional</em></h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Este site apoia, mas não substitui a terapia. Quando você estiver pronto, estes recursos podem ajudar.</p>
+    <div class="resources-grid" id="resourcesGrid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">🌿 Luz Interior</div>
+    <div class="footer-tagline">Porque cada vida merece cuidado, amor e esperança.</div>
+    <ul class="footer-links">
+      <li><a href="#mensagens">Mensagens</a></li>
+      <li><a href="#respiracao">Respiração</a></li>
+      <li><a href="#humor">Humor</a></li>
+      <li><a href="#ferramentas">Ferramentas</a></li>
+      <li><a href="#diario">Diário</a></li>
+      <li><a href="#mural">Mural</a></li>
+      <li><a href="#recursos">Recursos</a></li>
+    </ul>
+    <div class="footer-disclaimer">
+      Este site é um espaço de apoio emocional e informativo. Não substitui consulta médica, psicológica ou psiquiátrica. Se você estiver em crise, ligue para o CVV (188) ou procure um serviço de saúde. Sua vida tem valor imenso.
+    </div>
+  </div>
+
+<!-- ══ SOUND PLAYER ══ -->
+<section class="sound-section" id="sons">
+  <div class="sec-inner">
+    <span class="sec-label">✦ sons que curam</span>
+    <h2 class="sec-title">Rádio de <em>Cura</em></h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Sons da natureza e frequências de cura para acalmar o sistema nervoso. Clique para ativar, ajuste o volume e combine sons.</p>
+    <div class="sound-grid" id="soundGrid"></div>
+    <div class="sound-vol">
+      <span class="sound-label">🔈</span>
+      <input type="range" id="masterVol" min="0" max="1" step="0.05" value="0.5" oninput="setMasterVol(this.value)">
+      <span class="sound-label">🔊</span>
+    </div>
+    <p style="text-align:center;font-size:.78rem;color:var(--text3);margin-top:.75rem;font-style:italic">Sons gerados por síntese — não requer carregamento externo</p>
+  </div>
+</section>
+
+<!-- ══ MEDITATION ══ -->
+<section class="meditation-section" id="meditacao">
+  <div class="sec-inner">
+    <span class="sec-label">✦ meditações guiadas</span>
+    <h2 class="sec-title">Meditação <em>Guiada</em></h2>
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--lav),transparent)"></div>
+    <p class="sec-desc">Sessões curtas de meditação com texto guiado para diferentes necessidades. Encontre calma em minutos.</p>
+    <div class="med-tabs" id="medTabs"></div>
+    <div class="med-player">
+      <div class="med-orb" id="medOrb">🧘</div>
+      <div class="med-title" id="medTitle">Escolha uma meditação</div>
+      <div class="med-duration" id="medDuration">Selecione acima para começar</div>
+      <div class="med-text" id="medText">Feche os olhos suavemente. Respire fundo e permita-se chegar aqui.</div>
+      <div class="med-progress"><div class="med-progress-fill" id="medProgressFill"></div></div>
+      <div class="med-controls">
+        <button class="med-btn" onclick="prevMedStep()">‹ Anterior</button>
+        <button class="med-btn primary" onclick="toggleMed()" id="medPlayBtn">▶ Iniciar</button>
+        <button class="med-btn" onclick="nextMedStep()">Próximo ›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AFFIRMATION GENERATOR ══ -->
+<section class="affirmgen-section" id="afirmacoes">
+  <div class="sec-inner">
+    <span class="sec-label">✦ palavras de poder</span>
+    <h2 class="sec-title">Gerador de <em>Afirmações</em></h2>
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--gold),transparent)"></div>
+    <p class="sec-desc">Afirmações personalizadas por tema. Repita diariamente — a ciência mostra que isso recondiciona os padrões neurais.</p>
+    <div class="affirmgen-box">
+      <div class="affirmgen-category" id="affirmCats"></div>
+      <div class="affirm-display" id="affirmDisplay">"Eu sou digno de paz e amor."</div>
+      <div class="affirm-sub" id="affirmSub">Repita 3 vezes, olhando para si mesmo</div>
+      <div class="affirm-btn-row">
+        <button class="btn-glow" style="background:linear-gradient(135deg,var(--gold2),#7a5c2d);font-size:.88rem;padding:.7rem 1.6rem" onclick="newAffirm()">✨ Nova afirmação</button>
+        <button class="action-btn" onclick="copyAffirm()">📋 Copiar</button>
+      </div>
+      <div class="affirm-copy-msg" id="affirmCopyMsg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GRATITUDE ══ -->
+<section class="gratitude-section" id="gratidao">
+  <div class="sec-inner">
+    <span class="sec-label">✦ prática diária</span>
+    <h2 class="sec-title">Diário de <em>Gratidão</em></h2>
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--gold),transparent)"></div>
+    <p class="sec-desc">Pesquisas mostram que escrever 3 gratidões por dia reconfigura o cérebro para perceber mais o positivo. Experimente agora.</p>
+    <div class="gratitude-box">
+      <div class="gratitude-items">
+        <div class="gratitude-item"><span>✦</span><input class="gratitude-input" placeholder="Hoje sou grato(a) por..."></div>
+        <div class="gratitude-item"><span>✦</span><input class="gratitude-input" placeholder="Uma pessoa que me fez bem hoje..."></div>
+        <div class="gratitude-item"><span>✦</span><input class="gratitude-input" placeholder="Uma coisa simples que não quero esquecer..."></div>
+      </div>
+      <div class="gratitude-footer">
+        <button class="btn-glow" style="font-size:.88rem;padding:.7rem 1.6rem" onclick="saveGratitude()">💛 Guardar gratidões</button>
+        <button class="action-btn" onclick="randomGratitudePrompt()">↺ Novos prompts</button>
+      </div>
+      <div class="gratitude-result" id="gratitudeResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LETTERS ══ -->
+<section class="letters-section" id="cartas">
+  <div class="sec-inner">
+    <span class="sec-label">✦ palavras escritas com amor</span>
+    <h2 class="sec-title">Cartas para <em>sua Alma</em></h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Cartas escritas diretamente para você — para os momentos em que as palavras de alguém podem mudar tudo.</p>
+    <div class="letters-grid" id="lettersGrid"></div>
+  </div>
+</section>
+
+<!-- ══ SCIENCE ══ -->
+<section class="science-section">
+  <div class="sec-inner">
+    <span class="sec-label">✦ ciência da saúde mental</span>
+    <h2 class="sec-title">A <em>Ciência</em> por trás do cuidado</h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Você não está sozinho e o que sente tem explicação. A ciência mostra que a cura é real e possível.</p>
+    <div class="science-grid" id="scienceGrid"></div>
+  </div>
+</section>
+
+<!-- ══ QUIZ ══ -->
+<section class="quiz-section" id="quiz">
+  <div class="sec-inner">
+    <span class="sec-label">✦ autoconhecimento</span>
+    <h2 class="sec-title">Quiz de <em>Bem-Estar</em></h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Uma reflexão gentil sobre como você tem se cuidado. Não é diagnóstico — é um convite ao autoconhecimento.</p>
+    <div class="quiz-box">
+      <div class="quiz-header">
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+        <div class="quiz-q-num" id="quizQNum">Pergunta 1 de 8</div>
+        <div class="quiz-question" id="quizQuestion"></div>
+      </div>
+      <div class="quiz-body">
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-result" id="quizResult">
+          <div class="quiz-result-emoji" id="quizResultEmoji"></div>
+          <div class="quiz-result-title" id="quizResultTitle"></div>
+          <div class="quiz-result-text" id="quizResultText"></div>
+          <div class="quiz-result-tips" id="quizResultTips"></div>
+          <button class="btn-glow" style="font-size:.88rem;padding:.7rem 1.6rem" onclick="restartQuiz()">↺ Refazer quiz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 30 DAY PLAN ══ -->
+<section class="plan-section" id="plano">
+  <div class="sec-inner">
+    <span class="sec-label">✦ jornada de 30 dias</span>
+    <h2 class="sec-title">Plano de <em>30 Dias</em></h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Uma prática diária suave para construir resiliência emocional. Marque os dias concluídos — cada um conta.</p>
+    <div class="plan-header" id="planWeekBtns"></div>
+    <div class="plan-grid" id="planGrid"></div>
+    <div style="text-align:center;margin-top:1.5rem">
+      <p style="font-size:.82rem;color:var(--text3);font-style:italic" id="planProgress">0 de 30 dias concluídos</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MINI GAMES ══ -->
+<section class="games-section" id="jogos">
+  <div class="sec-inner">
+    <span class="sec-label">✦ distração terapêutica</span>
+    <h2 class="sec-title">Atividades de <em>Distração</em></h2>
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--rose),transparent)"></div>
+    <p class="sec-desc">Às vezes a mente precisa de uma pausa gentil. Atividades simples que desviam o foco da ruminação.</p>
+    <div class="games-tabs">
+      <button class="game-tab active" onclick="showGame(this,'word')">📖 Palavra do Dia</button>
+      <button class="game-tab" onclick="showGame(this,'color')">🎨 Cromoterapia</button>
+      <button class="game-tab" onclick="showGame(this,'bubble')">🫧 Bolhas do Alívio</button>
+    </div>
+    <div class="game-panel active" id="game-word">
+      <div class="word-game-display">
+        <div class="word-game-word" id="wordGameWord"></div>
+        <div class="word-game-def" id="wordGameDef"></div>
+      </div>
+      <div style="text-align:center">
+        <button class="btn-glow" style="font-size:.88rem;padding:.7rem 1.6rem;background:linear-gradient(135deg,var(--rose),#8a3d50)" onclick="newWord()">↺ Nova palavra</button>
+      </div>
+    </div>
+    <div class="game-panel" id="game-color">
+      <div class="color-therapy">
+        <div class="color-swatch" id="colorSwatch"><span id="colorMsg" style="padding:1rem;text-align:center;color:rgba(255,255,255,.8);font-size:.95rem;line-height:1.75"></span></div>
+        <div class="color-grid" id="colorGrid"></div>
+        <p style="font-size:.82rem;color:var(--text3);font-style:italic">Clique em uma cor para ver seu efeito terapêutico</p>
+      </div>
+    </div>
+    <div class="game-panel" id="game-bubble">
+      <div class="bubble-score">Bolhas estouradas: <span id="bubbleScore">0</span></div>
+      <div class="bubble-area" id="bubbleArea"></div>
+      <div style="text-align:center;margin-top:1rem;display:flex;gap:.75rem;justify-content:center">
+        <button class="btn-glow" style="font-size:.88rem;padding:.7rem 1.6rem;background:linear-gradient(135deg,var(--rose),#8a3d50)" onclick="startBubbles()">▶ Iniciar</button>
+        <button class="action-btn" onclick="stopBubbles()">■ Parar</button>
+      </div>
+      <p style="text-align:center;font-size:.82rem;color:var(--text3);margin-top:.75rem;font-style:italic">Estourar bolhas libera tensão e foca a atenção no presente</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STORIES ══ -->
+<section class="stories-section" id="historias">
+  <div class="sec-inner">
+    <span class="sec-label">✦ histórias reais de superação</span>
+    <h2 class="sec-title">Histórias de <em>Superação</em></h2>
+    <div class="divider-line"></div>
+    <p class="sec-desc">Histórias inspiradoras de pessoas que atravessaram a escuridão e encontraram o caminho de volta à luz.</p>
+    <div class="stories-grid" id="storiesGrid"></div>
+  </div>
+</section>
+
+<!-- ══ SLEEP ══ -->
+<section class="sleep-section" id="sono">
+  <div class="sec-inner">
+    <span class="sec-label">✦ descanso como cura</span>
+    <h2 class="sec-title" style="color:var(--sky)">Higiene do <em style="color:var(--sky)">Sono</em></h2>
+    <div class="divider-line" style="background:linear-gradient(90deg,transparent,var(--sky),transparent)"></div>
+    <p class="sec-desc">O sono é o momento mais poderoso de cura emocional. Dormir mal intensifica a ansiedade em até 30%.</p>
+    <div class="sleep-grid" id="sleepGrid"></div>
+    <div class="sleep-ritual">
+      <h3>Ritual noturno para uma mente em paz</h3>
+      <div class="ritual-steps" id="ritualSteps"></div>
+    </div>
+  </div>
+</section>
+
+</footer>
+
+<script>
+// ══ PARTICLES ══
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas(){canvas.width=innerWidth;canvas.height=innerHeight}
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+for(let i=0;i<70;i++){
+  particles.push({
+    x:Math.random()*innerWidth,
+    y:Math.random()*innerHeight,
+    r:Math.random()*2+.5,
+    vx:(Math.random()-.5)*.3,
+    vy:(Math.random()-.5)*.3,
+    a:Math.random()*.6+.1,
+    color:['#6baa7e','#7ab3c9','#9b8fc0','#c9a96e'][Math.floor(Math.random()*4)]
+  });
+}
+function animParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=canvas.width;if(p.x>canvas.width)p.x=0;
+    if(p.y<0)p.y=canvas.height;if(p.y>canvas.height)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.color;ctx.globalAlpha=p.a;ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// ══ TICKER ══
+const tickerMsgs=[
+  'Você não está sozinho','Cada dia é uma nova chance','Respire fundo','Sua dor é válida',
+  'Pedir ajuda é coragem','Você importa demais','A cura não é linear','Pequenos passos contam',
+  'Você já superou antes','Hoje basta existir','Você é amado','A tempestade passa',
+  'Você é mais forte do que pensa','Este momento também vai passar','Cuide de você'
+];
+const track=document.getElementById('tickerTrack');
+[...tickerMsgs,...tickerMsgs].forEach(m=>{
+  const s=document.createElement('span');
+  s.className='ticker-item';
+  s.innerHTML=`<span>✦</span>${m}`;
+  track.appendChild(s);
+});
+
+// ══ MESSAGES ══
+const messages=[
+  {q:'Você sobreviveu a todos os seus dias difíceis até agora. Essa é a prova mais poderosa da sua força.',a:'— Para quem duvida de si',c:'Força interior'},
+  {q:'Não é sobre estar bem o tempo todo. É sobre continuar escolhendo a vida, mesmo quando ela dói.',a:'— Para os dias de luta',c:'Perseverança'},
+  {q:'Você não tem que conquistar o mundo hoje. Levantar, beber água, respirar — isso já é vitória.',a:'— Pequenas vitórias',c:'Autocuidado'},
+  {q:'A ansiedade mente. Ela diz que o pior vai acontecer, que você não é suficiente. Você não precisa acreditar em tudo que pensa.',a:'— Para a ansiedade',c:'Ansiedade'},
+  {q:'Sentir demais não é fraqueza. É ter um coração vivo, sensível, capaz de amor profundo.',a:'— Para almas sensíveis',c:'Sensibilidade'},
+  {q:'Pedir ajuda é o ato mais corajoso que existe. Os mais fortes são os que reconhecem quando precisam de apoio.',a:'— Sobre coragem',c:'Coragem'},
+  {q:'Você importa além do que consegue ver agora. Sua presença aqui, hoje, faz diferença.',a:'— Para quem duvida',c:'Valor'},
+  {q:'A cura não é linear. Dias ruins não apagam o progresso. Você ainda está avançando, mesmo sem perceber.',a:'— Na jornada de cura',c:'Cura'},
+  {q:'Existe uma versão de você que superou cada crise anterior. Ela está aqui, com você, agora.',a:'— Resiliência',c:'Resiliência'},
+  {q:'Você não precisa de tudo resolvido. Só precisa de um próximo passo. Apenas um.',a:'— Um dia de cada vez',c:'Presença'},
+  {q:'Seu valor não depende da sua produtividade, do seu estado emocional ou da opinião de ninguém.',a:'— Autoestima',c:'Autoestima'},
+  {q:'Às vezes o ato mais corajoso do dia é simplesmente continuar existindo. E você está fazendo isso.',a:'— Para os dias escuros',c:'Existência'},
+  {q:'Você merece o mesmo amor e compaixão que tão generosamente oferece aos outros.',a:'— Autocompaixão',c:'Amor próprio'},
+  {q:'O que você sente agora é real e válido. Não precisa diminuir sua dor para ser aceito.',a:'— Validação',c:'Validação'},
+  {q:'Mesmo quando tudo parece escuro, há sempre uma centelha dentro de você que não se apaga.',a:'— Esperança',c:'Esperança'},
+];
+let msgIdx=Math.floor(Math.random()*messages.length);
+let liked=false;
+function updateMessage(){
+  const m=messages[msgIdx];
+  document.getElementById('dailyQuote').style.opacity=0;
+  setTimeout(()=>{
+    document.getElementById('dailyQuote').textContent='"'+m.q+'"';
+    document.getElementById('dailyAuthor').textContent=m.a;
+    document.getElementById('dailyCategory').textContent=m.c;
+    document.getElementById('dailyQuote').style.opacity=1;
+  },300);
+  const now=new Date();
+  const h=now.getHours(),mn=now.getMinutes();
+  const period=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+  document.getElementById('dailyTime').textContent=`${period} • ${String(h).padStart(2,'0')}:${String(mn).padStart(2,'0')}`;
+}
+function nextMessage(){msgIdx=(msgIdx+1)%messages.length;liked=false;document.getElementById('likeBtn').textContent='🤍 Guardar no coração';document.getElementById('likeBtn').classList.remove('liked');updateMessage()}
+function toggleLike(){liked=!liked;const b=document.getElementById('likeBtn');b.textContent=liked?'❤️ Guardado no coração':'🤍 Guardar no coração';b.classList.toggle('liked',liked);if(liked)showToast('❤️ Guardado!','Mensagem guardada no seu coração.')}
+function shareMessage(){const m=messages[msgIdx];if(navigator.share){navigator.share({title:'Luz Interior',text:'"'+m.q+'" '+m.a})}else{navigator.clipboard&&navigator.clipboard.writeText('"'+m.q+'" '+m.a);showToast('📋 Copiado!','Mensagem copiada para a área de transferência.')}}
+
+// fix the ternary
+function getDayPeriod(){const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}
+
+// ══ VERSES ══
+const verses=[
+  {tag:'Para a solidão',icon:'🌙',accent:'',text:'Mesmo na noite mais longa, o amanhecer existe. Ele não pergunta se você merece — ele simplesmente vem.'},
+  {tag:'Para a ansiedade',icon:'🌊',accent:'accent-sky',text:'Você é o oceano, não a onda. As ondas de ansiedade passam por você, mas não são você.'},
+  {tag:'Para a depressão',icon:'🕯',accent:'accent-gold',text:'Numa sala escura, uma única vela muda tudo. Você pode ser essa vela para si mesmo.'},
+  {tag:'Para o cansaço',icon:'🍃',accent:'',text:'Até as árvores mais fortes precisam se dobrar com o vento. Curvar-se não é quebrar.'},
+  {tag:'Para o amor próprio',icon:'🌸',accent:'accent-rose',text:'Você não precisa ganhar o direito de ser amado. Você nasceu com ele.'},
+  {tag:'Para a esperança',icon:'⭐',accent:'accent-lav',text:'Estrelas só aparecem no escuro. Talvez o que você está vivendo agora seja o céu se preparando para brilhar.'},
+  {tag:'Para a coragem',icon:'🦋',accent:'accent-sky',text:'A lagarta não sabe que vai voar. Ela só confia no processo. Você também pode confiar.'},
+  {tag:'Para os dias difíceis',icon:'🌧',accent:'accent-gold',text:'A chuva não pergunta se é conveniente. Ela cai, passa, e deixa o ar mais limpo. Assim também é a dor.'},
+];
+const vg=document.getElementById('versesGrid');
+verses.forEach(v=>{
+  vg.innerHTML+=`<div class="verse-card ${v.accent}"><span class="verse-icon">${v.icon}</span><span class="verse-tag">${v.tag}</span><div class="verse-text">"${v.text}"</div></div>`;
+});
+
+// ══ BREATHING ══
+let breathTimeout=null,breathCycles=0,breathActive=false;
+let breathTech={in:4,hold:4,out:6,hold2:0};
+function setBreathTech(btn,tech,label){
+  document.querySelectorAll('.breath-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(tech==='4-4-6'){breathTech={in:4,hold:4,out:6,hold2:0}}
+  else if(tech==='4-7-8'){breathTech={in:4,hold:7,out:8,hold2:0}}
+  else{breathTech={in:4,hold:4,out:4,hold2:4}}
+  document.getElementById('breathLabel').textContent=label;
+  if(breathActive){clearTimeout(breathTimeout);breathCycles=0;startBreathing()}
+}
+function startBreathing(){
+  if(breathTimeout)clearTimeout(breathTimeout);
+  breathActive=true;breathCycles=0;
+  runBreathCycle();
+}
+function runBreathCycle(){
+  breathCycles++;
+  if(breathCycles>6){
+    const c=document.getElementById('breathCore');
+    c.className='breathing-circle';
+    c.innerHTML='✓ Completo<br><small style="font-size:.75rem">Muito bem!</small>';
+    document.getElementById('breathLabel').textContent='Você completou o exercício. Como se sente?';
+    document.getElementById('breathCount').textContent='';
+    breathActive=false;return;
+  }
+  document.getElementById('breathCount').textContent=`Ciclo ${breathCycles} de 6`;
+  const c=document.getElementById('breathCore');
+  const t=breathTech;
+  c.className='breath-core go-inhale';
+  c.innerHTML='Inspire...';
+  document.getElementById('breathLabel').textContent=`Inspire pelo nariz... (${t.in}s)`;
+  breathTimeout=setTimeout(()=>{
+    c.className='breath-core go-hold';
+    c.innerHTML='Segure...';
+    document.getElementById('breathLabel').textContent=`Segure o ar... (${t.hold}s)`;
+    breathTimeout=setTimeout(()=>{
+      c.className='breath-core go-exhale';
+      c.innerHTML='Expire...';
+      document.getElementById('breathLabel').textContent=`Expire pela boca... (${t.out}s)`;
+      const afterExhale=()=>{
+        if(t.hold2>0){
+          c.className='breath-core go-hold';
+          c.innerHTML='Segure...';
+          document.getElementById('breathLabel').textContent=`Segure vazio... (${t.hold2}s)`;
+          breathTimeout=setTimeout(()=>runBreathCycle(),t.hold2*1000);
+        } else {
+          breathTimeout=setTimeout(()=>runBreathCycle(),800);
+        }
+      };
+      breathTimeout=setTimeout(afterExhale,t.out*1000);
+    },t.hold*1000);
+  },t.in*1000);
+}
+
+// ══ MOOD ══
+const moods=[
+  {e:'😰',n:'Ansioso',msg:'A ansiedade é real e desconfortável — e ela vai passar. Seu sistema nervoso está tentando te proteger, mesmo que de forma exagerada.',tip:'<strong>Agora:</strong> Tente a técnica de respiração 4-7-8 acima. Coloque os pés no chão e nomeie 5 coisas que você vê.'},
+  {e:'😔',n:'Triste',msg:'A tristeza é uma emoção humana válida e necessária. Não precisa ser resolvida agora — precisa ser sentida com gentileza.',tip:'<strong>Agora:</strong> Coloque uma mão no coração e respire devagar. Converse com alguém de confiança hoje.'},
+  {e:'😮‍💨',n:'Esgotado',msg:'Esgotamento é o corpo dizendo que deu o máximo e precisa de cuidado. Isso não é fraqueza — é sinal de que você se importou demais.',tip:'<strong>Agora:</strong> Beba um copo de água. Tire 10 minutos sem telas. Seu corpo precisa de pausa, não de mais esforço.'},
+  {e:'😨',n:'Com medo',msg:'O medo ativa mecanismos de sobrevivência. Ele é real, mas nem sempre é profeta. Pergunte: qual a probabilidade real disso acontecer?',tip:'<strong>Agora:</strong> Respire e nomeie o medo em voz alta. Nomear reduz a intensidade da emoção.'},
+  {e:'😶',n:'Vazio',msg:'Sensação de vazio pode ser sinal de esgotamento emocional. Não é ausência de sentimentos — é uma proteção temporária da mente.',tip:'<strong>Agora:</strong> Movimente o corpo levemente. Uma caminhada de 5 minutos pode trazer de volta a presença.'},
+  {e:'😐',n:'Ok',msg:'Estar "ok" é completamente suficiente. Nem todo dia precisa ser extraordinário. Estabilidade também é conquista.',tip:'<strong>Hoje:</strong> Faça uma coisa pequena que te dê prazer. Uma xícara de chá, música favorita, sol na janela.'},
+  {e:'🙂',n:'Bem',msg:'Que bom estar bem. Celebre isso — nem sempre é fácil chegar aqui. Guarde esse momento com gratidão.',tip:'<strong>Hoje:</strong> Escreva no diário uma coisa pela qual você é grato. Compartilhe sua leveza com alguém.'},
+  {e:'😊',n:'Muito bem',msg:'Ótimo! Dias assim são presentes. Seu bem-estar importa e você merece mais dias assim.',tip:'<strong>Hoje:</strong> Carregue essa energia para alguém ao seu redor. A alegria genuína é contagiante.'},
+];
+const mw=document.getElementById('moodWheel');
+moods.forEach((m,i)=>{
+  const d=document.createElement('div');
+  d.className='mood-item';
+  d.innerHTML=`<span class="mood-emoji">${m.e}</span><span class="mood-name">${m.n}</span>`;
+  d.onclick=()=>selectMood(d,m);
+  mw.appendChild(d);
+});
+function selectMood(el,m){
+  document.querySelectorAll('.mood-item').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  const r=document.getElementById('moodResult');
+  document.getElementById('moodResultTitle').textContent=`Você está se sentindo ${m.n.toLowerCase()}`;
+  document.getElementById('moodResultText').textContent=m.msg;
+  document.getElementById('moodResultTip').innerHTML=m.tip;
+  r.classList.add('show');
+  setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'nearest'}),100);
+}
+
+// ══ AUTO MESSAGES ══
+const autoCategories=[
+  {title:'Para a Ansiedade',icon:'🌊',cls:'',msgs:['A ansiedade é uma onda — ela sobem, atinge o pico e desce. Você não precisa lutar contra ela, só deixá-la passar.','Seu cérebro está tentando te proteger. Agradeça a intenção e gentilmente lembre a ele que você está seguro agora.','Ansiedade não é fraqueza. É ter um sistema nervoso muito sensível. Com prática, você aprende a surfar as ondas.','Respira. Você sobreviveu a 100% das suas crises de ansiedade até hoje. Sua taxa de sobrevivência é perfeita.']},
+  {title:'Para a Depressão',icon:'🕯',cls:'gold',msgs:['Em dias escuros, fazer qualquer coisa já é vitória. Levantar, tomar água, respirar — isso conta.','A depressão mente. Ela diz que nada vai melhorar. Mas ela já mentiu antes, e você ainda está aqui.','Você não tem que sentir esperança para seguir em frente. Só precisa dar o próximo pequeno passo.','Buscar ajuda não é desistir. É escolher a vida. É o ato mais corajoso possível.']},
+  {title:'Para o Autoamor',icon:'🌸',cls:'rose',msgs:['Você merece a mesma gentileza que você dá às pessoas que ama. Comece com uma frase: "Eu me cuido."','Não existe corpo errado, vida errada ou sentimento errado. Existe o seu, único e válido.','Você não tem que ganhar o direito de ser amado. Você nasceu com ele — e nada tira isso.','Trate-se como trataria um amigo querido. Com paciência, humor e muito amor.']},
+  {title:'Para Dias Difíceis',icon:'⛅',cls:'sky',msgs:['Dias ruins não definem você. São apenas dias. Amanhã é uma página em branco.','Você não precisa ser forte hoje. Pode ser humano, vulnerável, cansado. Isso também é válido.','Cada dia difícil que você atravessou tornou você mais resiliente do que imagina.','O que você está sentindo agora é temporário. Permanente é quem você é — e você é incrível.']},
+  {title:'Para a Esperança',icon:'⭐',cls:'lav',msgs:['Depois de toda tempestade, o ar fica mais fresco. Você está no meio da chuva, não no fim da história.','Esperança não é certeza. É a escolha de continuar mesmo sem garantias.','Há uma versão futura de você que olha para trás e se orgulha de como você lutou hoje.','Você é a soma de todos os dias que escolheu continuar. E isso é extraordinário.']},
+  {title:'Para o Corpo',icon:'🌿',cls:'',msgs:['Seu corpo carrega você todos os dias, mesmo quando a mente é pesada. Agradeça a ele hoje.','Mover o corpo por 10 minutos libera endorfinas que genuinamente melhoram o humor. Comece devagar.','Dormir, beber água e comer são atos de amor próprio, não de obrigação. Cuide do veículo da sua alma.','Um abraço — mesmo em si mesmo — libera ocitocina. Coloque os braços ao redor de você agora.']},
+];
+const ag=document.getElementById('autoGrid');
+autoCategories.forEach(c=>{
+  let idx=Math.floor(Math.random()*c.msgs.length);
+  const div=document.createElement('div');
+  div.className=`auto-card ${c.cls}`;
+  div.innerHTML=`<div class="auto-card-accent"></div><span class="auto-icon">${c.icon}</span><div class="auto-title">${c.title}</div><div class="auto-msg" id="auto-${c.title.replace(/\s/g,'')}">${c.msgs[idx]}</div><button class="auto-refresh" onclick="refreshAuto('${c.title.replace(/\s/g,'')}',${JSON.stringify(c.msgs)})">↺ nova mensagem</button>`;
+  ag.appendChild(div);
+});
+function refreshAuto(id,msgs){
+  const el=document.getElementById('auto-'+id);
+  el.style.opacity=0;
+  setTimeout(()=>{
+    el.textContent=msgs[Math.floor(Math.random()*msgs.length)];
+    el.style.transition='opacity .3s';el.style.opacity=1;
+  },200);
+}
+
+// ══ TOOLS ══
+function showTool(btn,id){
+  document.querySelectorAll('.tool-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tool-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tool-'+id).classList.add('active');
+}
+
+// ── Timer ──
+let timerSecs=300,timerInterval=null,timerRunning=false;
+function setTimer(s){timerSecs=s;clearInterval(timerInterval);timerRunning=false;updateTimerDisplay()}
+function updateTimerDisplay(){
+  const m=Math.floor(timerSecs/60),s=timerSecs%60;
+  document.getElementById('timerDisplay').textContent=`${m}:${String(s).padStart(2,'0')}`;
+  const pct=1-(timerSecs/(parseInt(document.getElementById('timerDisplay').dataset.total||300)));
+  const offset=628*(1-pct);
+  const p=document.getElementById('timerPath');
+  if(p)p.style.strokeDashoffset=628;
+}
+function startTimer(){
+  if(timerInterval)clearInterval(timerInterval);
+  const total=timerSecs;
+  document.getElementById('timerDisplay').dataset.total=total;
+  timerRunning=true;
+  timerInterval=setInterval(()=>{
+    timerSecs--;
+    const m=Math.floor(timerSecs/60),s=timerSecs%60;
+    document.getElementById('timerDisplay').textContent=`${m}:${String(s).padStart(2,'0')}`;
+    const pct=timerSecs/total;
+    document.getElementById('timerPath').style.strokeDashoffset=628*pct;
+    if(timerSecs<=0){clearInterval(timerInterval);document.getElementById('timerDisplay').textContent='✓';showToast('⏱ Completou!','A onda passou. Você sobreviveu. Agora respire fundo.')}
+  },1000);
+}
+
+// ── Thought reframe ──
+const reframes=[
+  'Você está passando por algo difícil, e é normal sentir isso. Mas esse pensamento é o pior cenário — não a realidade. O que você diria a um amigo que pensasse isso?',
+  'Percebo que você está sendo muito duro consigo mesmo. A mente ansiosa exagera. O que você já superou antes que parecia impossível?',
+  'Esse pensamento vem do medo, não da realidade. Você tem evidências concretas de que isso é verdade, ou é uma suposição?',
+  'Você está generalizando um momento para toda a sua identidade. Uma dificuldade não define quem você é.',
+  'Que versão compassiva desse pensamento existiria? Como você o reformularia para um amigo querido?',
+];
+function reframeThought(){
+  const neg=document.getElementById('thoughtNeg').value.trim();
+  if(!neg){showToast('💭 Dica','Escreva um pensamento negativo para eu ajudar a reformular.');return}
+  const r=reframes[Math.floor(Math.random()*reframes.length)];
+  const pos=document.getElementById('thoughtPos').value;
+  const alt=pos||'uma versão mais gentil desse pensamento';
+  document.getElementById('reframeText').textContent=r;
+  const res=document.getElementById('reframeResult');
+  res.style.display='block';
+  res.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ── Care Checklist ──
+const careItems=[
+  {e:'💧',t:'Beber água agora','d':'Hidratação reduz ansiedade diretamente'},
+  {e:'🌬',t:'Respirar fundo 3x','d':'Ativa o sistema parassimpático'},
+  {e:'🚶',t:'Dar uma volta curta','d':'10min de movimento melhora o humor'},
+  {e:'📵',t:'Pausa nas redes sociais','d':'Reduz comparação e estresse'},
+  {e:'🛁',t:'Tomar um banho quente','d':'Relaxa músculos e mente'},
+  {e:'🎵',t:'Ouvir música que te acalma','d':'Música ativa o sistema límbico'},
+  {e:'☀️',t:'Sentar perto de uma janela','d':'Luz natural regula o humor'},
+  {e:'📝',t:'Escrever no diário','d':'Processa emoções difíceis'},
+];
+const cl=document.getElementById('careChecklist');
+careItems.forEach(item=>{
+  const d=document.createElement('div');
+  d.className='care-card';
+  d.style.cursor='pointer';
+  d.innerHTML=`<span class="care-emoji">${item.e}</span><div class="care-title">${item.t}</div><div class="care-desc">${item.d}</div>`;
+  d.onclick=function(){
+    this.style.borderColor=this.style.borderColor==='var(--sage)'?'':'var(--sage)';
+    this.style.background=this.style.background?'':'rgba(107,170,126,.1)';
+  };
+  cl.appendChild(d);
+});
+
+// ══ DIARY ══
+const prompts=[
+  '"O que seu coração precisaria ouvir agora?"',
+  '"Descreva como você se sente sem usar a palavra ansioso ou triste."',
+  '"Qual é uma coisa pequena pela qual você pode ser grato hoje?"',
+  '"O que seu eu mais compassivo diria ao você que está sofrendo?"',
+  '"Descreva um momento recente em que você foi forte, mesmo sem perceber."',
+  '"Carta para a ansiedade: o que você diria a ela?"',
+  '"Como seria amanhã se você acordasse um pouco mais leve?"',
+  '"Quais são os três sentimentos presentes em você neste momento?"',
+  '"O que você precisaria ouvir de alguém que te ama agora?"',
+  '"Se a sua dor pudesse falar, o que ela diria?"',
+];
+const chips=document.getElementById('diaryChips');
+let currentPrompt=prompts[0];
+prompts.forEach((p,i)=>{
+  const c=document.createElement('button');
+  c.className='prompt-chip'+(i===0?' sel':'');
+  c.textContent=p.replace(/"/g,'');
+  c.onclick=()=>{
+    document.querySelectorAll('.prompt-chip').forEach(x=>x.classList.remove('sel'));
+    c.classList.add('sel');
+    currentPrompt=p;
+    document.getElementById('diaryPromptDisplay').textContent=p;
+  };
+  chips.appendChild(c);
+});
+document.getElementById('diaryDate').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+const da=document.getElementById('diaryArea');
+da.addEventListener('input',()=>{
+  const wc=da.value.trim().split(/\s+/).filter(Boolean).length;
+  document.getElementById('diaryMeta').innerHTML=`${wc} palavra${wc!==1?'s':''} · <span id="diaryDate">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</span>`;
+});
+function saveDiary(){
+  if(!da.value.trim()){showToast('✍️ Dica','Escreva algo para guardar sua reflexão.');return}
+  const msg=document.getElementById('diarySavedMsg');
+  msg.classList.add('show');
+  setTimeout(()=>msg.classList.remove('show'),5000);
+}
+
+// ══ CARE GRID ══
+const careCards=[
+  {e:'🌅',t:'Rotina matinal',d:'5 minutos de silêncio antes do celular define o tom do dia com calma e intenção.'},
+  {e:'🚶',t:'Movimento suave',d:'15 minutos de caminhada reduz cortisol e libera endorfinas naturalmente.'},
+  {e:'💧',t:'Hidratação',d:'Desidratação intensifica ansiedade. 2 litros de água por dia fazem diferença real.'},
+  {e:'📵',t:'Detox digital',d:'1 hora sem redes sociais por dia. A comparação constante alimenta a baixa autoestima.'},
+  {e:'🌿',t:'Natureza diária',d:'Tocar a terra, sentir o sol, observar plantas — a natureza tem efeito calmante comprovado.'},
+  {e:'✍️',t:'Escrita terapêutica',d:'Escrever emoções ajuda o cérebro a processá-las. Não precisa ser perfeito.'},
+  {e:'😴',t:'Sono reparador',d:'7-9 horas de sono regulam humor, ansiedade e resiliência emocional.'},
+  {e:'🫂',t:'Conexão humana',d:'Uma conversa real com alguém de confiança libera ocitocina e reduz o isolamento.'},
+];
+const cg=document.getElementById('careGrid');
+careCards.forEach(c=>{
+  cg.innerHTML+=`<div class="care-card"><span class="care-emoji">${c.e}</span><div class="care-title">${c.t}</div><div class="care-desc">${c.d}</div></div>`;
+});
+
+// ══ HOPE WALL ══
+const hopeNotes=[
+  {t:'Eu já quis desistir de tudo. Hoje, dois anos depois, sou terapeuta. Não desista.',n:'— Ana, 31 anos'},
+  {t:'A medicação me salvou. Não tenha vergonha de pedir ajuda médica. É corajoso.',n:'— Marco'},
+  {t:'Um dia de cada vez. Às vezes uma hora de cada vez. Você consegue.',n:'— Ju'},
+  {t:'Liguei para o 188 às 3 da manhã. Eles me ouviram. Você não está sozinho.',n:'— Anônimo'},
+  {t:'A terapia mudou tudo. Demorei para começar. Só digo: vá mais cedo.',n:'— Pedro, 28'},
+  {t:'Fazer exercício quando eu menos queria foi o que mais me ajudou. Comece com 5 minutos.',n:'— Carol'},
+  {t:'Você importa para pessoas que talvez você nem saiba. Continue aqui.',n:'— Fernanda'},
+  {t:'Ter um cachorro me salvou. Às vezes a conexão com um animal faz milagres.',n:'— Rafael'},
+];
+const hw=document.getElementById('hopeWall');
+function renderHope(notes){
+  hw.innerHTML='';
+  notes.forEach(n=>{
+    hw.innerHTML+=`<div class="hope-note">"${n.t}"<span class="hope-note-name">${n.n}</span></div>`;
+  });
+}
+renderHope(hopeNotes);
+function addHope(){
+  const t=document.getElementById('hopeInput').value.trim();
+  const name=document.getElementById('hopeName').value.trim();
+  if(!t){showToast('✍️ Dica','Escreva sua mensagem de esperança antes de publicar.');return}
+  hopeNotes.unshift({t,n:name?`— ${name}`:'— Anônimo'});
+  renderHope(hopeNotes);
+  document.getElementById('hopeInput').value='';
+  document.getElementById('hopeName').value='';
+  showToast('✦ Obrigado!','Sua mensagem foi adicionada ao mural de esperança.');
+}
+
+// ══ RESOURCES ══
+const resources=[
+  {i:'📞',n:'CVV',d:'Centro de Valorização da Vida — apoio emocional e prevenção do suicídio, 24h, totalmente gratuito.',b:'188 (gratuito)'},
+  {i:'🏥',n:'CAPS',d:'Centro de Atenção Psicossocial — atendimento gratuito em saúde mental pelo SUS em todo o Brasil.',b:'SUS gratuito'},
+  {i:'💻',n:'CVV Online',d:'Chat de apoio emocional disponível no site cvv.org.br para quem prefere escrever a falar.',b:'cvv.org.br'},
+  {i:'🧠',n:'Terapia TCC',d:'A terapia cognitivo-comportamental é a mais eficaz para ansiedade e depressão, baseada em evidências.',b:'Peça encaminhamento'},
+  {i:'📱',n:'Apps de meditação',d:'Lojong, Calmaria e Meditopia oferecem meditações guiadas em português, algumas gratuitas.',b:'Gratuito / freemium'},
+  {i:'🤝',n:'Grupos de Apoio',d:'Comunidades online e presenciais onde pessoas compartilham experiências com saúde mental.',b:'Comunidade'},
+  {i:'📖',n:'Psicólogos pelo Brasil',d:'Plataforma do CFP que ajuda a encontrar psicólogos com atendimento acessível e online.',b:'cfp.org.br'},
+  {i:'💊',n:'Psiquiatria',d:'Quando necessário, medicação é tratamento, não fraqueza. Um psiquiatra pode ser fundamental.',b:'SUS e convênios'},
+];
+const rg=document.getElementById('resourcesGrid');
+resources.forEach(r=>{
+  rg.innerHTML+=`<div class="resource-card"><span class="resource-icon">${r.i}</span><div class="resource-name">${r.n}</div><div class="resource-desc">${r.d}</div><span class="resource-badge">${r.b}</span></div>`;
+});
+
+// ══ TOAST ══
+let toastTimeout;
+function showToast(title,msg){
+  clearTimeout(toastTimeout);
+  document.getElementById('toastTitle').textContent=title;
+  document.getElementById('toastMsg').textContent=msg;
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  toastTimeout=setTimeout(()=>t.classList.remove('show'),5000);
+}
+function closeToast(){document.getElementById('toast').classList.remove('show')}
+
+// ══ AUTO TOAST ══
+const autoToasts=[
+  ['💙 Lembrete','Você já bebeu água hoje? Hidratação é autocuidado.'],
+  ['🌿 Momento de pausa','Tire 30 segundos para respirar fundo três vezes.'],
+  ['❤️ Você importa','Alguém por aí torce por você agora.'],
+  ['✨ Pensamento','Você sobreviveu a 100% dos seus dias difíceis.'],
+  ['🌙 Gentileza','Seja com você o que gostaria que os outros fossem.'],
+];
+let toastAutoIdx=0;
+function scheduleAutoToast(){
+  setTimeout(()=>{
+    const t=autoToasts[toastAutoIdx%autoToasts.length];
+    showToast(t[0],t[1]);
+    toastAutoIdx++;
+    scheduleAutoToast();
+  },45000+Math.random()*60000);
+}
+scheduleAutoToast();
+
+// ══ NAV ══
+function toggleMenu(){document.getElementById('navMenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('navMenu').classList.remove('open')}
+function scrollTop(){window.scrollTo({top:0,behavior:'smooth'})}
+function scrollTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+// ══ INIT ══
+updateMessage();
+setInterval(()=>updateMessage(),30000);
+
+// Fix period display
+(function(){
+  const h=new Date().getHours();
+  const period=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+  const mn=new Date().getMinutes();
+  document.getElementById('dailyTime').textContent=`${period} • ${String(h).padStart(2,'0')}:${String(mn).padStart(2,'0')}`;
+})();
+
+
+
+// ══════════════════════════════════════════
+// SOUND PLAYER (Web Audio API synthesis)
+// ══════════════════════════════════════════
+let audioCtx = null;
+let activeSounds = {};
+let masterVolume = 0.5;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+const soundDefs = [
+  {id:'rain', icon:'🌧', name:'Chuva', color:'#5a8fab'},
+  {id:'ocean', icon:'🌊', name:'Oceano', color:'#3a7a9a'},
+  {id:'forest', icon:'🌿', name:'Floresta', color:'#4e8a62'},
+  {id:'fire', icon:'🔥', name:'Lareira', color:'#c9703a'},
+  {id:'wind', icon:'🍃', name:'Vento', color:'#7a9b8a'},
+  {id:'birds', icon:'🐦', name:'Pássaros', color:'#8aaa5a'},
+  {id:'thunder', icon:'⚡', name:'Trovão', color:'#7a6b9b'},
+  {id:'stream', icon:'💧', name:'Riacho', color:'#5a9ab0'},
+  {id:'bowl', icon:'🔔', name:'Tigela', color:'#c9a96e'},
+];
+
+function buildSoundGrid() {
+  const grid = document.getElementById('soundGrid');
+  soundDefs.forEach(s => {
+    const div = document.createElement('div');
+    div.className = 'sound-btn';
+    div.id = 'snd-' + s.id;
+    div.innerHTML = `<span class="sound-icon">${s.icon}</span><span class="sound-name">${s.name}</span><div class="sound-eq"><span></span><span></span><span></span><span></span><span></span></div>`;
+    div.onclick = () => toggleSound(s.id);
+    grid.appendChild(div);
+  });
+}
+
+function createSoundNode(id) {
+  const ctx = getAudioCtx();
+  const gainNode = ctx.createGain();
+  gainNode.gain.value = masterVolume * 0.4;
+  gainNode.connect(ctx.destination);
+
+  let nodes = [];
+
+  if (id === 'rain') {
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.4;
+    const src = ctx.createBufferSource();
+    src.buffer = buf; src.loop = true;
+    const filt = ctx.createBiquadFilter();
+    filt.type = 'bandpass'; filt.frequency.value = 1200; filt.Q.value = 0.5;
+    src.connect(filt); filt.connect(gainNode);
+    src.start(); nodes = [src, filt];
+  } else if (id === 'ocean') {
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.5;
+    const src = ctx.createBufferSource();
+    src.buffer = buf; src.loop = true;
+    const filt = ctx.createBiquadFilter();
+    filt.type = 'lowpass'; filt.frequency.value = 400;
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.12;
+    const lfoGain = ctx.createGain(); lfoGain.gain.value = 200;
+    lfo.connect(lfoGain); lfoGain.connect(filt.frequency);
+    lfo.start(); src.connect(filt); filt.connect(gainNode);
+    src.start(); nodes = [src, filt, lfo];
+  } else if (id === 'forest') {
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.15;
+    const src = ctx.createBufferSource();
+    src.buffer = buf; src.loop = true;
+    const filt = ctx.createBiquadFilter();
+    filt.type = 'bandpass'; filt.frequency.value = 600; filt.Q.value = 0.3;
+    src.connect(filt); filt.connect(gainNode);
+    src.start(); nodes = [src, filt];
+  } else if (id === 'fire') {
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.3;
+    const src = ctx.createBufferSource();
+    src.buffer = buf; src.loop = true;
+    const filt = ctx.createBiquadFilter();
+    filt.type = 'lowshelf'; filt.frequency.value = 300; filt.gain.value = 8;
+    src.connect(filt); filt.connect(gainNode);
+    src.start(); nodes = [src, filt];
+  } else if (id === 'wind') {
+    const osc = ctx.createOscillator();
+    osc.type = 'sawtooth'; osc.frequency.value = 80;
+    const filt = ctx.createBiquadFilter();
+    filt.type = 'bandpass'; filt.frequency.value = 500; filt.Q.value = 0.2;
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.08;
+    const lfoG = ctx.createGain(); lfoG.gain.value = 0.3;
+    lfo.connect(lfoG); lfoG.connect(gainNode.gain);
+    osc.connect(filt); filt.connect(gainNode);
+    osc.start(); lfo.start(); nodes = [osc, filt, lfo];
+  } else if (id === 'birds') {
+    function chirp() {
+      if (!activeSounds['birds']) return;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.value = 1800 + Math.random() * 800;
+      g.gain.setValueAtTime(0, ctx.currentTime);
+      g.gain.linearRampToValueAtTime(0.15 * masterVolume, ctx.currentTime + 0.05);
+      g.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.25);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.3);
+      setTimeout(chirp, 600 + Math.random() * 1400);
+    }
+    chirp(); nodes = [];
+  } else if (id === 'thunder') {
+    function crack() {
+      if (!activeSounds['thunder']) return;
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 1.5, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.3));
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const g = ctx.createGain(); g.gain.value = masterVolume * 0.6;
+      src.connect(g); g.connect(ctx.destination);
+      src.start();
+      setTimeout(crack, 4000 + Math.random() * 6000);
+    }
+    crack(); nodes = [];
+  } else if (id === 'stream') {
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.35;
+    const src = ctx.createBufferSource();
+    src.buffer = buf; src.loop = true;
+    const filt = ctx.createBiquadFilter();
+    filt.type = 'highpass'; filt.frequency.value = 800;
+    src.connect(filt); filt.connect(gainNode);
+    src.start(); nodes = [src, filt];
+  } else if (id === 'bowl') {
+    function ring() {
+      if (!activeSounds['bowl']) return;
+      const o = ctx.createOscillator();
+      o.type = 'sine'; o.frequency.value = 432;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(masterVolume * 0.5, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 3);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 3.1);
+      setTimeout(ring, 4000);
+    }
+    ring(); nodes = [];
+  }
+  return { gainNode, nodes };
+}
+
+function toggleSound(id) {
+  if (activeSounds[id]) {
+    try {
+      activeSounds[id].nodes.forEach(n => { try { n.stop(); } catch(e){} });
+      activeSounds[id].gainNode.disconnect();
+    } catch(e){}
+    delete activeSounds[id];
+    const btn = document.getElementById('snd-' + id);
+    if (btn) btn.classList.remove('playing');
+  } else {
+    activeSounds[id] = true; // mark first so callbacks work
+    const sound = createSoundNode(id);
+    activeSounds[id] = sound;
+    const btn = document.getElementById('snd-' + id);
+    if (btn) btn.classList.add('playing');
+  }
+}
+
+function setMasterVol(v) {
+  masterVolume = parseFloat(v);
+  Object.values(activeSounds).forEach(s => {
+    if (s && s.gainNode) s.gainNode.gain.value = masterVolume * 0.4;
+  });
+}
+
+buildSoundGrid();
+
+// ══════════════════════════════════════════
+// MEDITATION
+// ══════════════════════════════════════════
+const meditations = [
+  {
+    id:'ansiedade', label:'Para Ansiedade', icon:'🌊', dur:'5 min',
+    steps:[
+      'Feche os olhos suavemente. Coloque uma mão no peito e outra no abdômen.',
+      'Sinta seu coração batendo. Não tente mudar nada — apenas observe.',
+      'Inspire pelo nariz enquanto conta até 4. Sinta o abdômen expandir.',
+      'Segure o ar gentilmente por 4 contagens.',
+      'Expire lentamente pela boca em 6 contagens. Solte toda a tensão.',
+      'Com cada expiração, imagine a ansiedade escorrendo pelos seus pés para a terra.',
+      'Você está seguro aqui. Neste momento, nada precisa ser resolvido.',
+      'Respire naturalmente. Observe os pensamentos sem se apegar a eles.',
+      'Imagine uma luz verde suave envolvendo seu corpo — proteção e paz.',
+      'Quando estiver pronto, abra os olhos devagar. Você atravessou mais uma onda.',
+    ]
+  },
+  {
+    id:'sono', label:'Para Dormir', icon:'🌙', dur:'8 min',
+    steps:[
+      'Deite-se confortavelmente. Feche os olhos. O dia acabou — você pode descansar.',
+      'Sinta o peso do seu corpo afundando suavemente na cama.',
+      'Comece pelos pés: relaxe cada dedo, o calcanhar, o tornozelo.',
+      'Suba pelas pernas: panturrilha, joelho, coxa — tudo soltando, soltando.',
+      'Abdômen e tórax: a cada expiração, mais pesado, mais solto.',
+      'Ombros, pescoço e mandíbula: são onde guardamos mais tensão. Deixe soltar.',
+      'Rosto inteiro: sobrancelhas, olhos, lábios — tudo suave e tranquilo.',
+      'Imagine um lugar seguro: uma praia, um campo, sua cama na infância.',
+      'Você está protegido. Amado. Em paz. Pode dormir agora.',
+      'Deixe os pensamentos passarem como nuvens... cada um indo embora... suave...',
+    ]
+  },
+  {
+    id:'autoamor', label:'Autocompaixão', icon:'🌸', dur:'6 min',
+    steps:[
+      'Sente-se confortavelmente. Coloque as mãos sobre o coração.',
+      'Respire fundo. Sinta o calor das suas próprias mãos.',
+      'Pense em algo difícil que você está enfrentando agora.',
+      'Reconheça: "Isso é sofrimento. Sofrimento faz parte da vida humana."',
+      'Repita suavemente: "Que eu seja gentil comigo mesmo neste momento."',
+      'Imagine como você trataria um amigo querido com essa mesma dor.',
+      'Ofereça esse mesmo cuidado a você. Você merece tanto quanto qualquer pessoa.',
+      'Repita: "Eu me aceito como sou. Estou fazendo o meu melhor."',
+      'Sinta o calor se espalhando do coração para todo o corpo.',
+      'Abra os olhos levemente. Você acaba de praticar o ato mais corajoso: se amar.',
+    ]
+  },
+  {
+    id:'foco', label:'Clareza Mental', icon:'💡', dur:'4 min',
+    steps:[
+      'Sente-se ereto, mas relaxado. Feche os olhos.',
+      'Observe os pensamentos que chegam sem seguir nenhum deles.',
+      'Imagine sua mente como o céu — pensamentos são nuvens passando.',
+      'Você não é as nuvens. Você é o céu imenso e quieto por trás delas.',
+      'A cada respiração, o céu fica mais claro, mais azul, mais vasto.',
+      'Qualquer coisa que você precisar resolver, você resolverá depois.',
+      'Agora, apenas respire. Apenas seja. Sem fazer, sem resolver.',
+      'Essa quietude está sempre disponível para você — ela mora em você.',
+    ]
+  },
+];
+
+let medActive = false, medInterval = null, medStepIdx = 0, medCurrentMed = null;
+
+function buildMedTabs() {
+  const tabs = document.getElementById('medTabs');
+  meditations.forEach((m, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'med-tab' + (i === 0 ? ' active' : '');
+    btn.textContent = m.icon + ' ' + m.label;
+    btn.onclick = () => selectMed(btn, m);
+    tabs.appendChild(btn);
+  });
+  selectMed(tabs.children[0], meditations[0]);
+}
+
+function selectMed(btn, med) {
+  document.querySelectorAll('.med-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  medCurrentMed = med;
+  medStepIdx = 0;
+  medActive = false;
+  clearInterval(medInterval);
+  document.getElementById('medPlayBtn').textContent = '▶ Iniciar';
+  document.getElementById('medTitle').textContent = med.label;
+  document.getElementById('medDuration').textContent = med.dur + ' · ' + med.steps.length + ' passos';
+  document.getElementById('medOrb').textContent = med.icon;
+  document.getElementById('medText').textContent = med.steps[0];
+  document.getElementById('medProgressFill').style.width = '0%';
+}
+
+function toggleMed() {
+  if (!medCurrentMed) return;
+  if (medActive) {
+    clearInterval(medInterval);
+    medActive = false;
+    document.getElementById('medPlayBtn').textContent = '▶ Continuar';
+  } else {
+    medActive = true;
+    document.getElementById('medPlayBtn').textContent = '⏸ Pausar';
+    medInterval = setInterval(() => {
+      medStepIdx++;
+      if (medStepIdx >= medCurrentMed.steps.length) {
+        clearInterval(medInterval);
+        medActive = false;
+        document.getElementById('medPlayBtn').textContent = '↺ Repetir';
+        document.getElementById('medText').textContent = '✦ Meditação concluída. Como você se sente?';
+        document.getElementById('medProgressFill').style.width = '100%';
+        showToast('🧘 Meditação concluída!', 'Você completou ' + medCurrentMed.label + '. Que presente.');
+        return;
+      }
+      updateMedDisplay();
+    }, 8000);
+    updateMedDisplay();
+  }
+}
+
+function updateMedDisplay() {
+  const el = document.getElementById('medText');
+  el.style.opacity = 0;
+  setTimeout(() => {
+    el.textContent = medCurrentMed.steps[medStepIdx];
+    el.style.opacity = 1;
+  }, 300);
+  const pct = ((medStepIdx + 1) / medCurrentMed.steps.length) * 100;
+  document.getElementById('medProgressFill').style.width = pct + '%';
+}
+
+function prevMedStep() {
+  if (!medCurrentMed) return;
+  medStepIdx = Math.max(0, medStepIdx - 1);
+  updateMedDisplay();
+}
+function nextMedStep() {
+  if (!medCurrentMed) return;
+  medStepIdx = Math.min(medCurrentMed.steps.length - 1, medStepIdx + 1);
+  updateMedDisplay();
+}
+
+buildMedTabs();
+
+// ══════════════════════════════════════════
+// AFFIRMATION GENERATOR
+// ══════════════════════════════════════════
+const affirmData = {
+  'Força': [
+    'Eu sou mais forte do que meus medos.',
+    'Cada obstáculo que enfrento me torna mais resiliente.',
+    'Eu tenho dentro de mim tudo o que preciso para superar isso.',
+    'Sou capaz de atravessar qualquer dificuldade com coragem e fé.',
+    'Minha força não depende de como me sinto — ela está sempre aqui.',
+  ],
+  'Paz': [
+    'Eu mereço paz e escolho cultivá-la a cada respiração.',
+    'Minha mente pode descansar. Estou seguro agora.',
+    'Eu solto o que não posso controlar e confio no processo.',
+    'A paz está disponível para mim em qualquer momento.',
+    'Eu respiro fundo e permito que a calma me envolva.',
+  ],
+  'Amor Próprio': [
+    'Eu sou digno de amor — começando pelo meu próprio.',
+    'Cuido de mim com a mesma gentileza que ofereço aos outros.',
+    'Meu valor não depende de aprovação externa.',
+    'Eu me aceito completamente, incluindo minhas imperfeições.',
+    'Cada parte de mim merece cuidado e compaixão.',
+  ],
+  'Esperança': [
+    'O amanhã guarda possibilidades que não consigo ver hoje.',
+    'Já superei coisas que pareciam impossíveis. Vou superar esta também.',
+    'A cura está acontecendo — mesmo quando não consigo perceber.',
+    'Cada dia é uma nova oportunidade de recomeço.',
+    'Eu escolho acreditar que as coisas podem melhorar.',
+  ],
+  'Ansiedade': [
+    'Este sentimento é temporário. Ele vai passar.',
+    'Eu não sou meus pensamentos ansiosos. Sou quem os observa.',
+    'Meu corpo está seguro agora. Posso relaxar.',
+    'Eu respiro fundo e solto a tensão que não é minha.',
+    'Confio na minha capacidade de lidar com o que vier.',
+  ],
+};
+let affirmCat = 'Força';
+
+function buildAffirmCats() {
+  const container = document.getElementById('affirmCats');
+  Object.keys(affirmData).forEach((cat, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'affirmgen-cat-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = cat;
+    btn.onclick = () => {
+      document.querySelectorAll('.affirmgen-cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      affirmCat = cat;
+      newAffirm();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function newAffirm() {
+  const list = affirmData[affirmCat];
+  const text = list[Math.floor(Math.random() * list.length)];
+  const el = document.getElementById('affirmDisplay');
+  el.style.opacity = 0;
+  setTimeout(() => {
+    el.textContent = '"' + text + '"';
+    el.style.opacity = 1;
+  }, 300);
+}
+
+function copyAffirm() {
+  const text = document.getElementById('affirmDisplay').textContent;
+  navigator.clipboard && navigator.clipboard.writeText(text);
+  const msg = document.getElementById('affirmCopyMsg');
+  msg.textContent = '✓ Afirmação copiada!';
+  msg.style.opacity = 1;
+  setTimeout(() => { msg.style.opacity = 0; }, 2500);
+}
+
+buildAffirmCats();
+newAffirm();
+
+// ══════════════════════════════════════════
+// GRATITUDE
+// ══════════════════════════════════════════
+const gratitudePromptSets = [
+  ['Hoje sou grato(a) por...', 'Uma pessoa que me fez bem hoje...', 'Uma coisa simples que não quero esquecer...'],
+  ['Um momento de beleza que vivi hoje...', 'Algo no meu corpo pelo qual sou grato...', 'Uma habilidade minha que aprecio...'],
+  ['Uma memória boa que me aquece o coração...', 'Algo que aprendi recentemente...', 'Um presente simples da vida hoje...'],
+  ['Uma coisa que tenho que muitos não têm...', 'Um desafio que me fez crescer...', 'Alguém que torce por mim...'],
+];
+let gratitudePromptIdx = 0;
+
+const gratitudeResponses = [
+  'Gratidão reconecta o cérebro à alegria. Você acabou de plantar sementes de bem-estar real. 🌱',
+  'Perceber o bem, mesmo no caos, é um superpoder. Você o está cultivando. ✨',
+  'Cada gratidão registrada fortalece os caminhos neurais da felicidade. Você está se curando. 💛',
+  'Três gratidões por dia, em 21 dias, mudam a perspectiva do cérebro. Continue. 🌟',
+  'O que você acabou de escrever é real, é seu, e ninguém pode tirar de você. 🌸',
+];
+
+function saveGratitude() {
+  const inputs = document.querySelectorAll('.gratitude-input');
+  const filled = [...inputs].filter(i => i.value.trim()).length;
+  if (filled === 0) { showToast('💛 Dica', 'Escreva ao menos uma gratidão para guardar.'); return; }
+  const res = document.getElementById('gratitudeResult');
+  res.textContent = gratitudeResponses[Math.floor(Math.random() * gratitudeResponses.length)];
+  res.classList.add('show');
+  setTimeout(() => res.classList.remove('show'), 6000);
+}
+
+function randomGratitudePrompt() {
+  gratitudePromptIdx = (gratitudePromptIdx + 1) % gratitudePromptSets.length;
+  const set = gratitudePromptSets[gratitudePromptIdx];
+  document.querySelectorAll('.gratitude-input').forEach((el, i) => {
+    el.placeholder = set[i];
+    el.value = '';
+  });
+}
+
+// ══════════════════════════════════════════
+// LETTERS
+// ══════════════════════════════════════════
+const letters = [
+  {
+    to: 'Para quem está em crise agora',
+    title: 'Você não está sozinho neste momento',
+    text: 'Eu sei que agora parece que nunca vai melhorar. Que a dor nunca vai passar. Mas eu preciso que você saiba: você sobreviveu a 100% dos seus dias difíceis até hoje. E este também vai passar. Não precisa ser forte. Não precisa ter tudo resolvido. Só precisa estar aqui. Respire. Ligue para o 188 se precisar de uma voz. Você importa demais.',
+    sig: '— Com amor, de quem também já esteve no escuro'
+  },
+  {
+    to: 'Para quem sente que é fraco',
+    title: 'Sua sensibilidade é sua maior força',
+    text: 'Você não é fraco por chorar. Não é fraco por precisar de ajuda. Não é fraco por sentir demais. Você tem um coração vivo, capaz de amar profundamente, de sentir a beleza, de se importar. Num mundo que glorifica a dureza, ser sensível é um ato revolucionário. Cuide desse coração. Ele é raro.',
+    sig: '— De alguém que aprendeu a valorizar o próprio coração'
+  },
+  {
+    to: 'Para quem perdeu a esperança',
+    title: 'A esperança não precisa ser grande',
+    text: 'Não precisa acreditar que tudo vai ficar perfeito. Não precisa sentir esperança. Só precisa dar o próximo passo — qualquer um. Beber água. Sair da cama. Enviar aquela mensagem. A esperança às vezes é microscópica. E ela é suficiente. Você é suficiente. Exatamente como está, agora, neste momento.',
+    sig: '— Para você, de alguém que também precisou de passos mínimos'
+  },
+  {
+    to: 'Para quem luta contra a ansiedade',
+    title: 'Você é mais do que seu medo',
+    text: 'Eu sei que a ansiedade grita mais alto do que qualquer outra coisa. Que ela invade seus pensamentos, aperta seu peito, faz parecer que o pior sempre vai acontecer. Mas ela mente. Você tem atravessado dias com ela e continua aqui. Continue usando as ferramentas. Continue pedindo ajuda. A ansiedade pode estar presente, mas ela não comanda você.',
+    sig: '— De alguém que aprendeu a surfar as ondas'
+  },
+];
+
+function buildLetters() {
+  const grid = document.getElementById('lettersGrid');
+  letters.forEach(l => {
+    grid.innerHTML += `
+      <div class="letter-card">
+        <div class="letter-to">${l.to}</div>
+        <div class="letter-title">${l.title}</div>
+        <div class="letter-text">"${l.text.substring(0, 120)}..."
+          <span class="story-read-more" onclick="this.parentElement.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('mais')?'Ler menos ▲':'Ler mais ▼'">Ler mais ▼</span>
+        </div>
+        <div class="story-full">${l.text.substring(120)}<br><br><em style="color:var(--text3);font-size:.82rem">${l.sig}</em></div>
+      </div>`;
+  });
+}
+buildLetters();
+
+// ══════════════════════════════════════════
+// SCIENCE
+// ══════════════════════════════════════════
+const scienceFacts = [
+  { stat: '1 em 4', label: 'pessoas no mundo tem algum transtorno mental durante a vida. Você não está sozinho — nunca esteve.', src: 'OMS, 2023' },
+  { stat: '90s', label: 'é o tempo médio de duração de uma emoção intensa no corpo. O que a prolonga são os pensamentos sobre ela.', src: 'Neurobiol. do Emocional' },
+  { stat: '21 dias', label: 'de prática diária de gratidão reconectam os caminhos neurais do cérebro para perceber mais o positivo.', src: 'Psicologia Positiva' },
+  { stat: '60%', label: 'dos casos de depressão respondem bem à terapia cognitivo-comportamental sem necessidade de medicação.', src: 'APA, 2022' },
+  { stat: '10 min', label: 'de caminhada ao ar livre reduz o cortisol (hormônio do estresse) em até 16% mensuráveis.', src: 'Harvard Med. School' },
+  { stat: '432 Hz', label: 'frequência de sons como tigela tibetana que induzem o estado relaxado alfa no cérebro humano.', src: 'Neuroacústica' },
+  { stat: '4-7-8', label: 'a técnica de respiração que ativa o nervo vago em menos de 60 segundos, reduzindo o estado de ansiedade.', src: 'Dr. Andrew Weil' },
+  { stat: '80%', label: 'das pessoas que buscam tratamento para depressão e ansiedade apresentam melhora significativa.', src: 'NIMH, 2023' },
+];
+
+function buildScience() {
+  const grid = document.getElementById('scienceGrid');
+  scienceFacts.forEach(f => {
+    grid.innerHTML += `
+      <div class="science-card">
+        <div class="science-stat">${f.stat}</div>
+        <div class="science-label">${f.label}</div>
+        <div class="science-source">Fonte: ${f.src}</div>
+      </div>`;
+  });
+}
+buildScience();
+
+// ══════════════════════════════════════════
+// QUIZ
+// ══════════════════════════════════════════
+const quizQuestions = [
+  { q: 'Nos últimos 7 dias, com que frequência você dormiu mal por preocupações?', opts: ['Quase nunca','Às vezes','Com frequência','Quase toda noite'], scores: [0,1,2,3] },
+  { q: 'Com que frequência você se sentiu sobrecarregado ou sem energia?', opts: ['Raramente','Algumas vezes','Muitas vezes','Quase sempre'], scores: [0,1,2,3] },
+  { q: 'Você tem conseguido se concentrar nas atividades do dia a dia?', opts: ['Sim, bem','Mais ou menos','Com dificuldade','Quase não consigo'], scores: [0,1,2,3] },
+  { q: 'Como você descreveria seu nível de autocuidado recente?', opts: ['Estou me cuidando bem','Poderia melhorar','Tenho negligenciado','Não consigo cuidar de mim'], scores: [0,1,2,3] },
+  { q: 'Você tem sentido prazer em coisas que normalmente gosta?', opts: ['Sim, normalmente','Menos do que antes','Raramente','Quase não sinto prazer'], scores: [0,1,2,3] },
+  { q: 'Com que frequência você tem pensamentos negativos repetitivos?', opts: ['Raramente','Às vezes','Com frequência','Quase sempre'], scores: [0,1,2,3] },
+  { q: 'Você tem conseguido pedir ajuda ou se conectar com pessoas?', opts: ['Sim, com facilidade','Um pouco','É difícil para mim','Tenho me isolado'], scores: [0,1,2,3] },
+  { q: 'Como você avalia sua esperança em relação ao futuro?', opts: ['Sinto esperança','Tenho incertezas','Pouca esperança','Não vejo saída'], scores: [0,1,2,3] },
+];
+let quizIdx = 0, quizScore = 0;
+
+function renderQuiz() {
+  const q = quizQuestions[quizIdx];
+  document.getElementById('quizQNum').textContent = `Pergunta ${quizIdx + 1} de ${quizQuestions.length}`;
+  document.getElementById('quizQuestion').textContent = q.q;
+  document.getElementById('quizProgressFill').style.width = ((quizIdx / quizQuestions.length) * 100) + '%';
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = o;
+    btn.onclick = () => {
+      document.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      quizScore += q.scores[i];
+      setTimeout(() => {
+        quizIdx++;
+        if (quizIdx >= quizQuestions.length) showQuizResult();
+        else renderQuiz();
+      }, 400);
+    };
+    opts.appendChild(btn);
+  });
+}
+
+function showQuizResult() {
+  document.getElementById('quizOptions').style.display = 'none';
+  document.getElementById('quizProgressFill').style.width = '100%';
+  document.getElementById('quizQNum').textContent = 'Resultado';
+  document.getElementById('quizQuestion').textContent = 'Reflexão sobre seu bem-estar atual';
+  const r = document.getElementById('quizResult');
+  r.classList.add('show');
+  let emoji, title, text, tips;
+  if (quizScore <= 6) {
+    emoji = '🌱'; title = 'Você está se cuidando bem';
+    text = 'Seu bem-estar parece relativamente estável no momento. Continuar com práticas preventivas de saúde mental é sempre valioso — mantenha os hábitos que funcionam para você.';
+    tips = '<h4>Continue com</h4><ul><li>Práticas de gratidão diária</li><li>Exercício físico regular</li><li>Conexões sociais significativas</li><li>Higiene do sono</li></ul>';
+  } else if (quizScore <= 12) {
+    emoji = '🌿'; title = 'Você está passando por um período de desafios';
+    text = 'Você está sentindo algum nível de estresse ou dificuldade emocional. Isso é humano e normal. Com atenção e cuidado, você pode se sentir melhor. Considere aumentar seu autocuidado.';
+    tips = '<h4>Sugestões para você</h4><ul><li>Pratique respiração diária (5-10 min)</li><li>Use o diário de reflexão aqui</li><li>Tente uma caminhada diária curta</li><li>Considere conversar com alguém de confiança</li></ul>';
+  } else if (quizScore <= 18) {
+    emoji = '🌧'; title = 'Você pode se beneficiar de mais apoio';
+    text = 'Seus resultados indicam que você está enfrentando dificuldades significativas. Por favor, considere buscar apoio profissional — isso é um ato de coragem e amor próprio, não de fraqueza.';
+    tips = '<h4>Passos importantes</h4><ul><li>Considere iniciar terapia (CAPS tem atendimento gratuito)</li><li>Ligue para o CVV (188) quando precisar conversar</li><li>Pratique as técnicas de respiração diariamente</li><li>Evite isolamento — conecte-se com pelo menos uma pessoa hoje</li></ul>';
+  } else {
+    emoji = '❤️'; title = 'Você precisa de apoio agora';
+    text = 'Seus resultados mostram que você está em sofrimento intenso. Você não precisa carregar isso sozinho. Por favor, busque ajuda profissional. Existem pessoas treinadas esperando sua ligação.';
+    tips = '<h4>Ação imediata</h4><ul><li>Ligue para o CVV agora: <strong>188</strong> (gratuito, 24h)</li><li>Vá ao CAPS ou pronto-socorro se necessário</li><li>Fale com alguém de confiança hoje</li><li>Você não precisa enfrentar isso sozinho</li></ul>';
+  }
+  document.getElementById('quizResultEmoji').textContent = emoji;
+  document.getElementById('quizResultTitle').textContent = title;
+  document.getElementById('quizResultText').textContent = text;
+  document.getElementById('quizResultTips').innerHTML = tips;
+}
+
+function restartQuiz() {
+  quizIdx = 0; quizScore = 0;
+  document.getElementById('quizOptions').style.display = 'flex';
+  document.getElementById('quizResult').classList.remove('show');
+  renderQuiz();
+}
+
+renderQuiz();
+
+// ══════════════════════════════════════════
+// 30 DAY PLAN
+// ══════════════════════════════════════════
+const plan30 = [
+  {e:'💧',t:'Beba 2L de água'},{e:'🌬',t:'5 min de respiração'},{e:'✍️',t:'Escreva 3 gratidões'},{e:'🚶',t:'Caminhada de 10 min'},{e:'📵',t:'1h sem redes sociais'},
+  {e:'🎵',t:'Ouça sua música favorita'},{e:'🌿',t:'Toque algo da natureza'},{e:'😴',t:'Durma antes da meia-noite'},{e:'🫂',t:'Fale com alguém amado'},{e:'🧘',t:'Meditação de 5 min'},
+  {e:'📖',t:'Leia algo positivo'},{e:'🛁',t:'Banho relaxante à noite'},{e:'☀️',t:'15 min de sol no rosto'},{e:'🍎',t:'Uma refeição nutritiva'},{e:'💪',t:'10 min de exercício'},
+  {e:'✍️',t:'Escreva no diário'},{e:'🌸',t:'Faça algo só por prazer'},{e:'🤝',t:'Peça ajuda se precisar'},{e:'😊',t:'Sorria para si no espelho'},{e:'🔕',t:'Noite sem telas às 21h'},
+  {e:'🎨',t:'Crie algo com as mãos'},{e:'💌',t:'Mande carinho a alguém'},{e:'🌙',t:'Ritual noturno de paz'},{e:'🌬',t:'Box breathing 4x'},{e:'📝',t:'Liste suas conquistas'},
+  {e:'🌱',t:'Plante uma semente'},{e:'🎶',t:'Dance por 5 minutos'},{e:'🍵',t:'Chá e silêncio'},{e:'❤️',t:'Autocompaixão hoje'},{e:'🌟',t:'Celebre os 30 dias!'},
+];
+let planDone = new Set();
+let planWeek = 1;
+
+function buildPlanWeekBtns() {
+  const c = document.getElementById('planWeekBtns');
+  [1,2,3,4].forEach(w => {
+    const b = document.createElement('button');
+    b.className = 'plan-week-btn' + (w === 1 ? ' active' : '');
+    b.textContent = 'Semana ' + w;
+    b.onclick = () => {
+      document.querySelectorAll('.plan-week-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      planWeek = w;
+      renderPlan();
+    };
+    c.appendChild(b);
+  });
+}
+
+function renderPlan() {
+  const grid = document.getElementById('planGrid');
+  grid.innerHTML = '';
+  const start = (planWeek - 1) * 7;
+  const end = Math.min(start + 7, 30);
+  for (let i = start; i < end; i++) {
+    const d = plan30[i];
+    const div = document.createElement('div');
+    div.className = 'plan-day' + (planDone.has(i) ? ' done' : '');
+    div.innerHTML = `<div class="plan-day-num">Dia ${i + 1}</div><span class="plan-day-emoji">${d.e}</span><div class="plan-day-task">${d.t}</div>`;
+    div.onclick = () => {
+      if (planDone.has(i)) planDone.delete(i); else planDone.add(i);
+      div.classList.toggle('done');
+      document.getElementById('planProgress').textContent = planDone.size + ' de 30 dias concluídos';
+      if (planDone.size === 30) showToast('🌟 Parabéns!', 'Você completou o Plano de 30 Dias! Que conquista extraordinária.');
+    };
+    grid.appendChild(div);
+  }
+}
+
+buildPlanWeekBtns();
+renderPlan();
+
+// ══════════════════════════════════════════
+// WORD GAME
+// ══════════════════════════════════════════
+const healingWords = [
+  { word: 'Saudade', def: 'Uma palavra portuguesa única no mundo: nostalgia misturada com amor por algo ou alguém. Um sentimento que só os que amam profundamente conhecem.' },
+  { word: 'Eudaimonia', def: 'Do grego antigo: o florescimento humano. Não apenas felicidade passageira, mas uma vida vivida com propósito, virtude e conexão.' },
+  { word: 'Wabi-sabi', def: 'Do japonês: a beleza encontrada na imperfeição e na impermanência. Sua rachadura, sua cicatriz, seu defeito — são sua beleza única.' },
+  { word: 'Querença', def: 'Desejo profundo de voltar a um lugar amado. O coração que carrega consigo um lar, mesmo estando longe.' },
+  { word: 'Hygge', def: 'Do dinamarquês: aconchego, conforto, presença. A arte de criar momentos acolhedores que nutrem a alma.' },
+  { word: 'Kintsukuroi', def: 'Arte japonesa de reparar cerâmica quebrada com ouro. Filosofia: suas partes quebradas são o que te tornam mais valioso, não menos.' },
+  { word: 'Resiliência', def: 'Capacidade de dobrar sem quebrar, de cair e se levantar diferente — não igual, mas mais sábio e mais inteiro.' },
+  { word: 'Serenidade', def: 'Estado de calma profunda que não depende do que acontece ao redor. Uma paz que existe apesar das circunstâncias.' },
+  { word: 'Ikigai', def: 'Japonês: a razão de acordar de manhã. A interseção do que você ama, do que é bom, do que o mundo precisa e pelo que pode ser valorizado.' },
+  { word: 'Fernweh', def: 'Alemão: saudade de lugares que você nunca visitou. Um anseio pela vastidão do mundo e pelas possibilidades que existem além do horizonte.' },
+];
+let wordIdx = 0;
+function newWord() {
+  wordIdx = (wordIdx + 1) % healingWords.length;
+  const w = healingWords[wordIdx];
+  document.getElementById('wordGameWord').textContent = w.word;
+  document.getElementById('wordGameDef').textContent = w.def;
+}
+const w0 = healingWords[0];
+document.getElementById('wordGameWord').textContent = w0.word;
+document.getElementById('wordGameDef').textContent = w0.def;
+
+// ══════════════════════════════════════════
+// COLOR THERAPY
+// ══════════════════════════════════════════
+const colors = [
+  { hex: '#4a8a6a', msg: 'Verde: cura, equilíbrio, esperança. Conecta com a natureza e acalma o sistema nervoso.' },
+  { hex: '#5a8fab', msg: 'Azul: paz, confiança, clareza mental. Reduz pressão arterial e ativa a calma profunda.' },
+  { hex: '#9b8fc0', msg: 'Lilás: espiritualidade, intuição, paz interior. Conecta com sua sabedoria mais profunda.' },
+  { hex: '#c47a8a', msg: 'Rosa: amor, ternura, autocompaixão. Ativa sensações de segurança e afeição.' },
+  { hex: '#c9a96e', msg: 'Dourado: otimismo, calor, vitalidade. Estimula a sensação de esperança e energia.' },
+  { hex: '#7ab08a', msg: 'Verde-água: renovação, frescor, leveza. Ajuda a soltar o que não serve mais.' },
+  { hex: '#c4956a', msg: 'Terracota: enraizamento, estabilidade, segurança. Traz você de volta ao presente.' },
+  { hex: '#8ab0c4', msg: 'Azul-claro: serenidade, céu aberto, liberdade. Expande a perspectiva e alivio a tensão.' },
+];
+
+function buildColorGrid() {
+  const grid = document.getElementById('colorGrid');
+  colors.forEach((c, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'color-dot';
+    dot.style.background = c.hex;
+    dot.onclick = () => {
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('sel'));
+      dot.classList.add('sel');
+      document.getElementById('colorSwatch').style.background = c.hex;
+      document.getElementById('colorMsg').textContent = c.msg;
+    };
+    grid.appendChild(dot);
+  });
+  // default
+  document.getElementById('colorSwatch').style.background = colors[0].hex;
+  document.getElementById('colorMsg').textContent = colors[0].msg;
+  document.querySelectorAll('.color-dot')[0].classList.add('sel');
+}
+buildColorGrid();
+
+// ══════════════════════════════════════════
+// BUBBLE POP
+// ══════════════════════════════════════════
+let bubbleScore = 0, bubbleInterval = null;
+const bubbleEmojis = ['🫧','💚','🌿','✨','💙','🌸','⭐','🍃','💛','🌊'];
+function startBubbles() {
+  stopBubbles();
+  bubbleScore = 0;
+  document.getElementById('bubbleScore').textContent = 0;
+  bubbleInterval = setInterval(spawnBubble, 800);
+}
+function stopBubbles() {
+  clearInterval(bubbleInterval);
+  document.getElementById('bubbleArea').innerHTML = '';
+}
+function spawnBubble() {
+  const area = document.getElementById('bubbleArea');
+  if (!area) return;
+  const b = document.createElement('div');
+  b.className = 'bubble';
+  const size = 40 + Math.random() * 40;
+  b.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*85}%;bottom:-60px;background:rgba(${Math.floor(Math.random()*100+100)},${Math.floor(Math.random()*100+150)},${Math.floor(Math.random()*100+150)},0.35);border:1px solid rgba(255,255,255,.3);animation-duration:${3+Math.random()*3}s`;
+  b.textContent = bubbleEmojis[Math.floor(Math.random()*bubbleEmojis.length)];
+  b.onclick = () => {
+    b.style.transform = 'scale(2)';
+    b.style.opacity = '0';
+    b.style.transition = 'all .2s';
+    setTimeout(() => b.remove(), 200);
+    bubbleScore++;
+    document.getElementById('bubbleScore').textContent = bubbleScore;
+    if (bubbleScore === 10) showToast('🫧 Incrível!', '10 bolhas! Cada uma era uma tensão liberada.');
+  };
+  area.appendChild(b);
+  setTimeout(() => { if (b.parentElement) b.remove(); }, 6000);
+}
+
+function showGame(btn, id) {
+  document.querySelectorAll('.game-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('game-' + id).classList.add('active');
+}
+
+// ══════════════════════════════════════════
+// STORIES
+// ══════════════════════════════════════════
+const stories = [
+  {
+    tag: 'Ansiedade • Superação',
+    title: 'Aprendi a surfar as ondas',
+    preview: 'Por anos achei que tinha algo errado comigo. O coração acelerado, os pensamentos em espiral, a sensação de que algo ruim estava sempre prestes a acontecer...',
+    full: 'Fui ao médico com 24 anos achando que estava tendo um infarto. Era meu primeiro ataque de pânico. O diagnóstico de transtorno de ansiedade generalizada me deu um alívio estranho: tinha nome. Tinha tratamento. Com terapia e, por um período, medicação, aprendi que a ansiedade é como uma onda: sobe, atinge o pico, e desce. Aprendi a não lutar contra ela — e isso mudou tudo. Hoje tenho 31 anos e trabalho como terapeuta. A ansiedade às vezes ainda visita. Mas agora eu sei surfar.'
+  },
+  {
+    tag: 'Depressão • Família',
+    title: 'O dia em que pedi ajuda',
+    preview: 'Fiquei dois anos sem sair de casa além do necessário. Acordava e já estava cansado. Tudo parecia cinza, sem sentido...',
+    full: 'O que me salvou foi minha irmã. Ela não disse "você precisa melhorar" ou "pensa positivo". Ela disse: "Eu estou aqui e não vou a lugar nenhum." Ela me levou ao psiquiatra. Comecei a medicação. Nos primeiros meses, senti que não estava fazendo efeito. Depois, um dia, percebi que havia rido de algo. Parecia trivial. Mas foi o sinal. Dois anos depois, voltei a trabalhar, me formei, e hoje cuido de mim com gratidão por ter pedido ajuda. O pedido mais difícil da minha vida foi o mais importante.'
+  },
+  {
+    tag: 'Autoestima • Recomeço',
+    title: 'Reconstruindo a mim mesma',
+    preview: 'Passei 10 anos me dizendo que não era boa o suficiente. Não era inteligente o suficiente, bonita o suficiente, forte o suficiente...',
+    full: 'A terapia me ensinou que essas vozes não eram minhas — eram vozes que absorvi de relações tóxicas e de uma infância complicada. Começar a separá-las de mim foi o trabalho mais difícil e mais libertador que já fiz. Hoje, aos 38 anos, olho no espelho e me reconheço. Não sou perfeita. Mas sou minha. E essa mulher que eu sou merece amor, respeito e cuidado. Começar de novo nunca é tarde demais.'
+  },
+  {
+    tag: 'Luto • Esperança',
+    title: 'Encontrei a luz depois do luto',
+    preview: 'Perdi minha mãe e junto com ela, perdi o chão. Por meses, a vida parecia uma lista de tarefas sem sentido...',
+    full: 'O luto me ensinou que amor e dor são duas faces da mesma moeda. Quanto mais você amou, mais doi. E isso, percebi, era uma honra. Comecei a escrever um diário. No começo só saía choro. Depois, memórias. Depois, gratidão. Hoje, um ano depois, sinto a presença dela em cada amanhecer, em cada xícara de café, em cada vez que sorrio do jeito dela. O luto não some — se transforma. E você aprende a carregar o amor junto com a saudade.'
+  },
+];
+
+function buildStories() {
+  const grid = document.getElementById('storiesGrid');
+  stories.forEach(s => {
+    grid.innerHTML += `
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-tag">${s.tag}</span>
+          <div class="story-title">${s.title}</div>
+        </div>
+        <div class="story-body">
+          ${s.preview}
+          <span class="story-read-more" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.textContent.includes('mais')?'Ler menos ▲':'Ler mais ▼'">Ler mais ▼</span>
+          <div class="story-full">${s.full}</div>
+        </div>
+      </div>`;
+  });
+}
+buildStories();
+
+// ══════════════════════════════════════════
+// SLEEP
+// ══════════════════════════════════════════
+const sleepCards = [
+  { icon: '🌙', title: 'Horário consistente', desc: 'Deitar e acordar no mesmo horário — mesmo nos fins de semana — regula o relógio biológico e melhora a qualidade do sono em semanas.' },
+  { icon: '📵', title: 'Telas desligadas', desc: 'A luz azul dos celulares suprime a melatonina. Desligue telas 60 min antes de dormir para o cérebro preparar o sono naturalmente.' },
+  { icon: '🌡', title: 'Quarto fresco', desc: 'Temperatura ideal para dormir: 18-20°C. O corpo precisa perder calor para entrar no sono profundo e reparador.' },
+  { icon: '✍️', title: 'Descarregue a mente', desc: 'Escreva preocupações e tarefas do dia seguinte antes de dormir. Isso libera o cérebro de "processar" durante a noite.' },
+  { icon: '🫁', title: 'Respiração 4-7-8', desc: 'Inspire 4s, segure 7s, expire 8s. Repita 4 vezes. Ativa o nervo vago e induz o estado parasimpático em minutos.' },
+  { icon: '☕', title: 'Sem cafeína após 14h', desc: 'A cafeína tem meia-vida de 5-7 horas. Um café às 15h ainda tem metade do efeito à meia-noite.' },
+];
+
+const ritualSteps = [
+  { time: '21:00', desc: 'Luzes reduzidas, telas no modo noturno ou desligadas. Prepare uma xícara de chá de camomila ou melissa.' },
+  { time: '21:30', desc: 'Banho morno. A queda de temperatura corporal pós-banho sinaliza ao cérebro que é hora de dormir.' },
+  { time: '22:00', desc: 'Escreva no diário: 3 coisas que aconteceram hoje + 1 coisa que você deixa para amanhã. Isso limpa a mente.' },
+  { time: '22:20', desc: 'Leitura física (não telas) ou meditação guiada de sono. Permita que o corpo e a mente desacelerem.' },
+  { time: '22:40', desc: 'Luzes apagadas. Técnica de respiração 4-7-8 por 4 ciclos. Deixe os pensamentos passarem sem segurá-los.' },
+  { time: '23:00', desc: 'Hora de dormir. Seu corpo e mente foram preparados. Você merece descansar.' },
+];
+
+function buildSleep() {
+  const grid = document.getElementById('sleepGrid');
+  sleepCards.forEach(c => {
+    grid.innerHTML += `<div class="sleep-card"><span class="sleep-icon">${c.icon}</span><div class="sleep-title">${c.title}</div><div class="sleep-desc">${c.desc}</div></div>`;
+  });
+  const steps = document.getElementById('ritualSteps');
+  ritualSteps.forEach(s => {
+    steps.innerHTML += `<div class="ritual-step"><div class="ritual-time">${s.time}</div><div class="ritual-desc">${s.desc}</div></div>`;
+  });
+}
+buildSleep();
+
+// ══ Update nav with new links ══
+document.getElementById('navMenu').innerHTML += `
+  <li><a href="#sons" onclick="closeMenu()">Sons</a></li>
+  <li><a href="#meditacao" onclick="closeMenu()">Meditação</a></li>
+  <li><a href="#quiz" onclick="closeMenu()">Quiz</a></li>
+  <li><a href="#plano" onclick="closeMenu()">30 Dias</a></li>
+  <li><a href="#jogos" onclick="closeMenu()">Jogos</a></li>
+`;
+
+</script>
+</body>
+</html>
